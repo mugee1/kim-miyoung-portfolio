@@ -1,8 +1,10 @@
 import Link from "next/link";
 import HeroFlow from "./components/HeroFlow";
 import CaseScroll from "./components/CaseScroll";
+import ReelVideo from "./components/ReelVideo";
 import FooterLoop from "./components/FooterLoop";
 import DotBridge from "./components/DotBridge";
+import SoonButton from "./components/SoonButton";
 import { SKU_NAME, WAU_NAME, BANDO_NAME } from "./components/cases";
 
 /* 구성: docs/회의록_컨셉.md 3회차 정리 표 (2026-12-18) · 첫 화면 → 소개: 12/21 ∞ 스크롤로 바꿈 */
@@ -32,14 +34,11 @@ export default function Home() {
           </Link>
         </article>
 
-        {/* 12/21 웨어아유: 스꾸와 같은 방식 — 화면 이미지로 만든 영상(약 14초) + 영문 이름만. 누르면 상세 */}
+        {/* 웨어아유 상세와 동일한 14초 영상. 화면 비율에 맞춰 영상과 포스터를 함께 전환 */}
         <article className="case case-over case-reel" aria-labelledby="wau-title">
           <Link className="case-stage case-link" href="/work/wau" aria-label="웨어아유 케이스 자세히 보기">
             <div className="case-media">
-              <video className="case-reel-video" muted loop playsInline preload="metadata" poster="/video/wau_reel_wide.jpg" aria-hidden="true">
-                <source media="(max-width: 760px)" src="/video/wau_reel_tall.mp4" type="video/mp4" />
-                <source src="/video/wau_reel_wide.mp4" type="video/mp4" />
-              </video>
+              <ReelVideo className="case-reel-video" name="wau_basalt" tallMedia="(max-aspect-ratio: 1/1)" />
             </div>
             <div className="case-copy case-copy--name wrap">
               <h2 id="wau-title" className="case-name case-name--long">{WAU_NAME}</h2>
@@ -60,7 +59,7 @@ export default function Home() {
             </div>
             <div className="case-copy case-copy--name wrap">
               <h2 id="bando-title" className="case-name">{BANDO_NAME}</h2>
-              <span className="case-more" aria-hidden="true">View Project →</span>
+              <SoonButton name="UBORA" />
             </div>
           </div>
         </article>

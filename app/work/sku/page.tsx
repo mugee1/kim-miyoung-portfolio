@@ -291,7 +291,7 @@ export default function SkuCase() {
           <a className="btn" href="https://github.com/campteam3/Team-Project-2" target="_blank" rel="noreferrer">GitHub <i aria-hidden="true">↗</i></a>
         </p>
       </section>
-      <nav className="dt-foot" aria-label="케이스 이동"><Link href="/work">← 작업 목록으로</Link></nav>
+      <nav className="dt-foot" aria-label="케이스 이동"><Link href="/work" lang="en">← Work</Link></nav>
     </article>
   );
 }

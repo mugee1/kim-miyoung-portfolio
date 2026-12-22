@@ -71,7 +71,7 @@ const decisions = [
   {
     project: SKU_NAME, image: "/img/about/decide-03-device-test-v4.webp", href: "/work/sku",
     title: "실제 기기에서 확인합니다",
-    body: "자동 검사를 통과했지만, 아이폰에서 키보드를 열자 스노우볼이 사라졌습니다. 크기를 유지한 채 화면 전체를 올리는 방식을 제안했습니다.",
+    body: "자동 검사를 통과했지만, 아이폰에서 키보드를 열자 스노우볼이 작아졌습니다. 크기를 유지한 채 화면 전체를 올리는 방식을 제안했습니다.",
   },
 ];
 

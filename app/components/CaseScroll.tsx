@@ -29,7 +29,8 @@ export default function CaseScroll() {
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", onScroll);
 
-    const media = document.querySelectorAll(".case video, .ubora-mockup");
+    // 웨어아유는 상세와 같은 ReelVideo가 직접 재생과 정지를 관리한다.
+    const media = document.querySelectorAll(".case-grow video, .ubora-mockup");
     const threshold = 0.2;
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {

@@ -99,7 +99,7 @@ export default function HeroFlow() {
 
           {/* 3. 오른쪽: 나에 대한 설명 */}
           <div ref={descRef} className="fl-desc">
-            <p className="fl-desc-en">Design, data, and people:<br className="br-pc" /> I connect them into one continuous flow.</p>
+            <p className="fl-desc-en">Design, data, and people:<br /> I connect them into one continuous flow.</p>
             <p className="fl-desc-ko">디자인과 데이터, 사람의 의견을 끊김 없이 하나의 흐름으로 잇습니다.</p>
           </div>
 

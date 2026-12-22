@@ -13,6 +13,9 @@ import { useEffect, useRef } from "react";
 const PATH = "M60 30 C45 8 15 8 15 30 C15 52 45 52 60 30 C75 8 105 8 105 30 C105 52 75 52 60 30Z";
 const NEED = 900; // 게이지를 채우는 데 필요한 스크롤 양(px)
 const IDLE = 140; // 이만큼(ms) 입력이 없으면 0으로 돌아가기 시작
+/* 12/22 휴대폰: 한 번에 밀 수 있는 거리가 짧아서 따로 정함. 손가락이 닿아 있는 동안은 줄지 않고, 떼면 잠깐 기다려 두 번에 나눠 밀어도 이어짐 */
+const TOUCH_NEED = 280; // 손가락으로 밀어야 하는 거리(px)
+const TOUCH_IDLE = 700; // 손을 뗀 뒤 0으로 돌아가기 시작할 때까지(ms)
 
 /* to: 다 차면 갈 페이지, name: 그 페이지 이름, bare: 바로 위에 같은 링크가 있을 때 글자를 빼고 게이지만 */
 export default function FooterLoop({ to = "/about", name = "About", bare = false }: { to?: string; name?: string; bare?: boolean }) {
@@ -33,8 +36,10 @@ export default function FooterLoop({ to = "/about", name = "About", bare = false
     let busy = false;
     let raf = 0;
     let touchY = 0;
+    let touching = false;
+    let idle = IDLE;
 
-    const atEnd = () => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const atEnd = (gap = 2) => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - gap;
     const paint = () => {
       path.style.strokeDashoffset = `${len * (1 - v)}`;
       if (pct.current) pct.current.textContent = `${Math.round(v * 100)}%`; // 12/22 ∞ 위 작은 퍼센트
@@ -45,7 +50,7 @@ export default function FooterLoop({ to = "/about", name = "About", bare = false
       const now = performance.now();
       const dt = Math.min(0.1, (now - prev) / 1000); // 화면 갱신이 느려도 시간 기준으로 줄어듦
       prev = now;
-      if (!busy && now - last > IDLE && v > 0) {
+      if (!busy && !touching && now - last > idle && v > 0) {
         v = Math.max(0, v - dt * (0.5 + v * 2.4)); // 가득 찬 상태에서 약 0.7초 만에 0으로 (ln(2.9÷0.5)÷2.4 ≈ 0.73초)
         paint();
       }
@@ -59,17 +64,28 @@ export default function FooterLoop({ to = "/about", name = "About", bare = false
       timer = window.setTimeout(() => router.push(to), 350);
     };
 
-    const push = (dy: number) => {
-      if (busy || dy <= 0 || !atEnd()) return;
+    const push = (dy: number, need = NEED, wait = IDLE, gap = 2) => {
+      if (busy || dy <= 0 || !atEnd(gap)) return;
       last = performance.now();
-      v = Math.min(1, v + dy / NEED);
+      idle = wait;
+      v = Math.min(1, v + dy / need);
       paint();
       if (v >= 1) goNext();
     };
 
     const onWheel = (e: WheelEvent) => push(e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY);
-    const onTouchStart = (e: TouchEvent) => { touchY = e.touches[0].clientY; };
-    const onTouchMove = (e: TouchEvent) => { const y = e.touches[0].clientY; push((touchY - y) * 1.6); touchY = y; };
+    const onTouchStart = (e: TouchEvent) => { touchY = e.touches[0].clientY; touching = true; };
+    // 주소창이 접히고 펴지면 끝 위치가 조금 달라져서 8px까지는 끝으로 봄. 두 손가락 확대는 세지 않음
+    const onTouchMove = (e: TouchEvent) => {
+      const y = e.touches[0].clientY;
+      if (e.touches.length === 1) push(touchY - y, TOUCH_NEED, TOUCH_IDLE, 8);
+      touchY = y;
+    };
+    const onTouchEnd = (e: TouchEvent) => {
+      if (e.touches.length) { touchY = e.touches[0].clientY; return; }
+      touching = false;
+      last = performance.now();
+    };
     const onKey = (e: KeyboardEvent) => { if (["ArrowDown", "PageDown", " "].includes(e.key)) push(120); };
 
     paint();
@@ -77,6 +93,8 @@ export default function FooterLoop({ to = "/about", name = "About", bare = false
     window.addEventListener("wheel", onWheel, { passive: true });
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", onTouchEnd, { passive: true });
     window.addEventListener("keydown", onKey);
     return () => {
       cancelAnimationFrame(raf);
@@ -85,6 +103,8 @@ export default function FooterLoop({ to = "/about", name = "About", bare = false
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
       window.removeEventListener("keydown", onKey);
     };
   }, [to, router]);

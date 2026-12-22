@@ -22,7 +22,7 @@ const IMG = "/img/wau/hi";
 type Shot = { k: string; t?: string; src: string; w: number; h: number; alt: string };
 const phone = (k: string, src: string, alt: string, t?: string): Shot => ({ k, t, src: `${src}.webp`, w: 1248, h: 2610, alt });
 
-const facts = [["Period", "2026.03.20 – 04.27"], ["Team", "5명"], ["Role", "비주얼 컨셉 리드\u00a0· 디자인 시스템 리드"], ["Tools", "Figma"], ["Output", "Figma 프로토타입"]];
+const facts = [["Period", "2026.03.20 – 04.27"], ["Team", "5명"], ["Role", "비주얼 컨셉 리드\u00a0· 디자인 시스템 리드"], ["Tools", "Figma"], ["AI", "실무 중심 과정이라 리서치에서만 쓰도록 권고"], ["Output", "Figma 프로토타입"]];
 
 const survey = [
   ["68", "%", "옷을 고를 때 가장 고민되는 순간은 “외출 전 입고 나갈 옷을 정할 때”예요"],
@@ -275,7 +275,7 @@ export default function WauCase() {
         <Head en="What I Learned" />
         <ul>{learned.map(([a, b]) => <li key={a}><b>{a}</b><span>{b}</span></li>)}</ul>
       </section>
-      <nav className="dt-foot" aria-label="케이스 이동"><Link href="/work">← 작업 목록으로</Link></nav>
+      <nav className="dt-foot" aria-label="케이스 이동"><Link href="/work" lang="en">← Work</Link></nav>
     </article>
   );
 }

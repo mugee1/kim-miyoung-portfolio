@@ -21,7 +21,7 @@ const ITEMS: Item[] = [
   { id: "sku", name: SKU_NAME, ko: "스꾸", href: "/work/sku", role: "디자인 시스템 · UI · 구현", field: "웹 서비스 · 팀 3명", year: "2026",
     one: "생일·연말 메시지를 3D 스노우볼 속 장식으로 모아 주는 웹 서비스", poster: "/video/sku_reel_tall.jpg", video: "/video/sku_reel_tall.mp4", crop: "top" },
   { id: "wau", name: WAU_NAME, ko: "웨어아유", href: "/work/wau", role: "비주얼 컨셉 · 디자인 시스템 리드", field: "AI 코디 앱 · 팀 5명", year: "2026",
-    one: "외출 전 코디 고민에 판단 기준을 더해 주는 AI 코디 진단 앱", poster: "/video/wau_reel_tall.jpg", video: "/video/wau_reel_tall.mp4" },
+    one: "외출 전 코디 고민에 판단 기준을 더해 주는 AI 코디 진단 앱", poster: "/video/wau_basalt_tall.jpg", video: "/video/wau_basalt_tall.mp4" },
   { id: "ubora", name: BANDO_NAME, ko: "반월당역 반도유보라", role: "메인 UI 시안 · 서브페이지 디자인 리드", field: "분양 홈페이지 · 실무", year: "2025",
     one: "반월당역 반도유보라 아파트 분양 홈페이지 (디지털스튜디오일오삼)", poster: "/img/bando/ubora-tall.webp" },
 ];
