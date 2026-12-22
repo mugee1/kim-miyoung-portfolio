@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 /*
   12/21 푸터 B안 (레퍼런스 okgocorp.com 하단): Let's talk + ∞ 게이지.
-  페이지 끝에서 더 내리면(휠 · 터치 · 아래 방향키) ∞ 선이 파랗게 그려지고, 다 그려지면 다음 페이지로 넘어감: 첫 화면 → About → Work (12/22). Work 다음은 Contact인데 아직 없어서 "준비 중이에요"만 보임 (12/23).
+  페이지 끝에서 더 내리면(휠 · 터치 · 아래 방향키) ∞ 선이 파랗게 그려지고, 다 그려지면 다음 페이지로 넘어감: 첫 화면 → About → Work (12/22). Work 다음은 Contact인데 아직 없어서 준비 중 팝업을 띄움 (12/23).
   스크롤을 멈추면 게이지가 다시 0으로 돌아감 (미영 님 요청).
 */
 
@@ -17,16 +17,14 @@ const IDLE = 140; // 이만큼(ms) 입력이 없으면 0으로 돌아가기 시�
 const TOUCH_NEED = 280; // 손가락으로 밀어야 하는 거리(px)
 const TOUCH_IDLE = 700; // 손을 뗀 뒤 0으로 돌아가기 시작할 때까지(ms)
 
-const SOON_SHOW = 2500; // "준비 중이에요"를 보여 주는 시간(ms), SoonButton과 같음
-
-/* to: 다 차면 갈 페이지, name: 그 페이지 이름, bare: 바로 위에 같은 링크가 있을 때 글자를 빼고 게이지만, soon: 아직 없는 페이지라 이동하지 않고 "준비 중이에요"를 보여 줌 */
+/* to: 다 차면 갈 페이지, name: 그 페이지 이름, bare: 바로 위에 같은 링크가 있을 때 글자를 빼고 게이지만, soon: 아직 없는 페이지라 이동하지 않고 준비 중 팝업을 띄움 */
 export default function FooterLoop({ to = "/about", name = "About", bare = false, soon = false }: { to?: string; name?: string; bare?: boolean; soon?: boolean }) {
   const router = useRouter();
   const line = useRef<SVGPathElement>(null);
   const veil = useRef<HTMLDivElement>(null);
   const pct = useRef<HTMLSpanElement>(null);
   const fill = useRef<() => void>(() => {}); // soon 버튼을 누르면 게이지를 바로 채움
-  const [notice, setNotice] = useState(false);
+  const pop = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const path = line.current;
@@ -64,8 +62,7 @@ export default function FooterLoop({ to = "/about", name = "About", bare = false
     const goNext = () => {
       busy = true;
       if (soon) {
-        setNotice(true);
-        timer = window.setTimeout(() => { setNotice(false); busy = false; }, SOON_SHOW);
+        pop.current?.showModal(); // 닫을 때까지 게이지는 가득 찬 채로 멈춤
         return;
       }
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { router.push(to); return; }
@@ -82,6 +79,9 @@ export default function FooterLoop({ to = "/about", name = "About", bare = false
       if (v >= 1) goNext();
     };
 
+    const popEl = pop.current;
+    const onClose = () => { busy = false; last = performance.now(); idle = IDLE; };
+    popEl?.addEventListener("close", onClose);
     fill.current = () => { if (busy) return; v = 1; paint(); goNext(); };
 
     const onWheel = (e: WheelEvent) => push(e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY);
@@ -110,6 +110,7 @@ export default function FooterLoop({ to = "/about", name = "About", bare = false
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(timer);
+      popEl?.removeEventListener("close", onClose);
       veilEl?.classList.remove("is-on"); // 뒤로 가기로 돌아왔을 때 화면이 가려져 있지 않게
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", onTouchStart);
@@ -135,9 +136,16 @@ export default function FooterLoop({ to = "/about", name = "About", bare = false
       <>
         <button type="button" className="loop loop--soon" aria-label={`다음 페이지 ${name}, 준비 중`} onClick={() => fill.current()}>
           {gauge}
-          <span className="loop-label" data-on={notice ? "" : undefined}>{notice ? "준비 중이에요" : `Next · ${name}`}</span>
+          <span className="loop-label">Next · {name}</span>
         </button>
-        <span className="case-soon-say" role="status">{notice ? `${name} 페이지는 준비 중이에요` : ""}</span>
+        {/* 닫기 버튼 · Esc · 팝업 바깥을 누르면 닫힘 */}
+        <dialog className="soon-pop" ref={pop} aria-labelledby="soon-pop-title" onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+          <div className="soon-pop-in">
+            <p className="soon-pop-name">{name}</p>
+            <h2 id="soon-pop-title" className="soon-pop-title">준비 중이에요</h2>
+            <button type="button" className="soon-pop-close" onClick={() => pop.current?.close()}>닫기</button>
+          </div>
+        </dialog>
       </>
     );
   }

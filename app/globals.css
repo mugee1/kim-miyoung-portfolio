@@ -429,10 +429,20 @@ main { position: relative; z-index: 1; }
 .loop-label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
 .loop:hover .loop-label, .loop:focus-visible .loop-label { color: var(--ink); }
 .loop:focus-visible { outline: 2px solid var(--blue); outline-offset: 6px; border-radius: 8px; }
-/* 12/23 아직 없는 다음 페이지(Work → Contact): 글자가 바뀌어도 높이가 그대로 */
+/* 12/23 아직 없는 다음 페이지(Work → Contact): ∞ 버튼 + 준비 중 팝업 */
 .loop--soon { border: 0; background: none; padding: 0; font-family: inherit; cursor: pointer; }
-.loop--soon .loop-label { height: 24px; line-height: 24px; }
-.loop--soon .loop-label[data-on] { font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--ink); }
+.soon-pop { margin: auto; padding: 0; width: min(400px, calc(100vw - 40px)); border: 1px solid var(--line); border-radius: 20px; background: #111; color: var(--ink); text-align: center; }
+.soon-pop::backdrop { background: rgba(0, 0, 0, .7); }
+.soon-pop-in { padding: 40px 24px 28px; }
+.soon-pop-name { margin: 0 0 12px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+.soon-pop-title { margin: 0 0 32px; font-family: var(--font-sans), sans-serif; font-size: 24px; font-weight: 600; line-height: 1.4; }
+.soon-pop-close { min-height: 44px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--blue); color: #000; font-family: var(--font-sans), sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; }
+.soon-pop-close:hover { background: #8dbbff; }
+.soon-pop-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .soon-pop[open] { animation: soon-pop .3s cubic-bezier(.2, .7, .2, 1); }
+  @keyframes soon-pop { from { opacity: 0; transform: translateY(12px); } }
+}
 .loop-veil { position: fixed; inset: 0; z-index: 100; background: var(--bg); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
 .loop-veil.is-on { opacity: 1; }
 /* 12/21 PC에서만 줄바꿈 (About 설명 "… people: / I connect …") */

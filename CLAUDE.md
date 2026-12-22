@@ -13,7 +13,7 @@
 | 위치 | 내용 |
 | --- | --- |
 | `app/page.tsx` | 첫 화면 → 소개(#about) → 작업(#work: 스꾸, 웨어아유, 분양 UBORA) → 연락(#contact). 스꾸는 화면 가득 영상 + 영문 이름(`components/cases.ts`의 SKU_NAME), 누르면 `/work/sku` |
-| `app/work/page.tsx` · `WorkIndex.tsx` | Work 목록 (12/22 A안 3칸 그리드, 레퍼런스 okgocorp.com/works). Work (03) + Grid / List 전환. 그리드는 세로 카드(PC 마우스 올리면 영상, 폰은 보이면 재생), 리스트는 줄에 올리면 그림이 펼쳐짐. 상단 바 Work 버튼이 여기로 옴. 푸터 게이지는 Next · Contact, 다 차면 "준비 중이에요" (`FooterLoop`의 `soon`, 12/23) |
+| `app/work/page.tsx` · `WorkIndex.tsx` | Work 목록 (12/22 A안 3칸 그리드, 레퍼런스 okgocorp.com/works). Work (03) + Grid / List 전환. 그리드는 세로 카드(PC 마우스 올리면 영상, 폰은 보이면 재생), 리스트는 줄에 올리면 그림이 펼쳐짐. 상단 바 Work 버튼이 여기로 옴. 푸터 게이지는 Next · Contact, 다 차면 준비 중 팝업 (`FooterLoop`의 `soon`, 12/23) |
 | `app/work/wau/page.tsx` | 웨어아유 상세 (12/22 스꾸와 같은 틀로 바꿈. 내용 = `docs/케이스/02_웨어아유.md`, [확인 필요] 항목 제외). 영문 이름 WAU_NAME = WEAR R U. 이미지 `public/img/wau/hi/`, 서비스 색은 `wau.css`. 로고 모양은 `logoShapes.ts`(원본을 선으로 딴 점, 시안 `/lab/wau-brand`와 같이 씀). 이전 코드는 `../docs/시안/웨어아유상세_이전버전_page.tsx.txt` |
 | `public/video/wau_reel_*.mp4` | 웨어아유 12/21 목업 확대 영상 10초만 남김 (`scripts/mockup-scene.py` 2배 렌더 → `scripts/zoom-video.py`, wide 약 1.6MB, tall 약 1.3MB) |
 | `app/work/sku/page.tsx` | 스꾸 상세 (내용 = `docs/케이스/01_스꾸.md`). 12/22 내용 중심으로 바꿈: 움직임은 첫 영상이 80%로 줄어드는 것(`components/ScrollVars.tsx`)과 글자 · 구분선 · 이미지 반응(`components/TextDrift.tsx`), 색 띠(`components/ColorBand.tsx` + `work/sku/ThemeBand.tsx` + `work/color.css`), 스타일은 상세 공통 `app/work/detail.css`(`.dt-*`) + 자세한 구성 `app/work/case.css`(`.sd-*`). 예전 틀 `.cs-*`(globals.css)는 이제 안 씀 |
