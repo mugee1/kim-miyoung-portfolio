@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 비교용 시안: 컴퓨터에만 두고 공개하지 않음
+/app/lab/
+/public/img/sku/compare/
+/public/img/wau/05_ut.png
+/public/img/wau/0[67].png
+/public/img/wau/mvp.png
+/public/img/wau/v[34]_*.png

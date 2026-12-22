@@ -1,0 +1,58 @@
+/* 웨어아유 상세에만 쓰는 것. 파랑(#3A5DFF)은 서비스 색 */
+/* 가로 영상(2160 × 1008)은 위쪽 약 10%가 여백이다. 낮은 화면에서는 메뉴 자리를 더 확보한다. */
+@media (orientation: landscape) {
+  .wd .dt-hero-pin {
+    --menu-space: max(0px, 84px - 11svh);
+    padding-top: var(--menu-space);
+  }
+  .wd .dt-hero-card {
+    max-width: calc((100svh - var(--menu-space)) * 15 / 7);
+    margin-inline: auto;
+  }
+}
+.wd .wd-blue::before { background: linear-gradient(#000, #3A5DFF 34%, #3A5DFF 66%, #000); }
+.wd .is-card figure > div { background: #3A5DFF; }
+.wd .is-card img { width: min(68%, 400px); height: auto; border-radius: 16px; }
+.wd .is-doll figure > div { background: #F4F7FF; }
+.wd .is-doll img { height: min(38vw, 520px); }
+@media (max-width: 760px) {
+  .wd .is-card, .wd .is-doll { gap: 0 12px; }
+  .wd .is-card img { width: calc(100% - 24px); border-radius: 8px; }
+  .wd .is-doll img { height: auto; }
+}
+/* 이름이 스꾸보다 길어 휴대폰에서는 두 줄로 */
+@media (max-width: 760px) { .wd h1 { white-space: normal; } .wd h1 .dt-ko { display: block; } }
+/* 소개 첫 문장만 조금 크게 (본문 16px → 20px) */
+.dt.wd .dt-intro p.wd-lead { font-size: 20px; font-weight: 700; line-height: 1.4; }
+
+/* 로고 (12/22 A안: 글자 → 그리드 → 앱 아이콘 → 한글 로고) */
+.wl-panels svg, .wl-wide svg { display: block; overflow: visible; }
+.wl-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 16px; }
+.wl-panels figure > div { aspect-ratio: 1; border-radius: 16px; display: grid; place-items: center; overflow: hidden; }
+.wl-panels .is-dark { background: #0B1020; }
+.wl-panels .is-blue { background: #3A5DFF; }
+.wl-panels .is-dark svg { height: 56%; fill: #fff; }
+.wl-panels .is-blue span { height: 46%; aspect-ratio: 1; border-radius: 23%; background: #fff; display: grid; place-items: center; }
+.wl-panels .is-blue svg { width: 66%; fill: #3A5DFF; }
+.wl-lines { fill: none; stroke: var(--blue); stroke-width: 3; opacity: .55; }
+.wl-panels figcaption, .wl-cap { font-size: 16px; line-height: 1.4; padding-top: 16px; }
+.wl-panels figcaption p { color: var(--ink-2); margin-top: 4px; }
+.wl-wide { margin-top: 48px; border-radius: 16px; background: #3A5DFF; display: grid; place-items: center; padding: clamp(56px, 9vw, 144px) 24px; }
+.wl-wide svg { width: min(72%, 860px); fill: #fff; }
+.dt .wl-cap { color: var(--ink-2); padding-top: 16px; }
+
+/* 신뢰도 */
+.wl-trust { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.wl-trust img { width: min(100%, 380px); height: auto; justify-self: center; }
+.wl-trust ol { list-style: none; margin: 0; padding: 0; }
+.wl-trust li { display: grid; grid-template-columns: 56px 1fr; padding: 26px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.4; }
+.wl-trust li:last-child { border-bottom: 1px solid var(--line); }
+.wl-trust i { font-style: normal; color: var(--blue); line-height: 28px; }
+.wl-trust strong { font-size: 20px; font-weight: 600; }
+.wl-trust li p { color: var(--ink-2); margin-top: 6px; }
+@media (max-width: 760px) {
+  .wl-panels { grid-template-columns: minmax(0, 1fr); }
+  .wl-trust { grid-template-columns: minmax(0, 1fr); }
+  .wl-trust img { width: 70%; }
+  .wl-trust li { grid-template-columns: 40px 1fr; }
+}

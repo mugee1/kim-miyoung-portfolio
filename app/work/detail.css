@@ -1,0 +1,89 @@
+/* 프로젝트 상세 공통 틀 (스꾸 → 웨어아유도 이 틀로). 결정 · 과정은 움직임 없이 읽게 함 */
+.dt { font-family: var(--font-sans), sans-serif; font-weight: 400; padding: 0 var(--edge); word-break: keep-all; }
+.dt :is(h1, h2, p, dl, dd, figure) { margin: 0; padding: 0; }
+.dt h2 { font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
+.dt p { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.7; max-width: 36em; }
+
+/* 1. 꽉 찬 영상 → 80% */
+.dt-hero { height: 180svh; margin: 0 calc(var(--edge) * -1); }
+.dt-hero-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.dt-hero-card { height: 100%; overflow: hidden; transform: scale(calc(1 - 0.2 * var(--p, 0))); border-radius: calc(32px * var(--p, 0)); }
+.dt-hero-card video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* 2. 소개: 왼쪽 위(제목 · 설명)는 휴대폰 윗선에, 왼쪽 아래(기간 · 팀 · 역할 · 도구)는 휴대폰 아랫선에 맞춤 */
+.dt :is(p, dd, td, li span) { color: rgba(255, 255, 255, 0.84); }
+.dt-intro { display: grid; grid-template: "text phone" auto "facts phone" 1fr / 1.35fr 1fr; gap: 48px clamp(32px, 6vw, 96px); align-items: start; padding: 48px 0 160px; }
+.dt-intro > div { grid-area: text; }
+.dt-intro > img { grid-area: phone; width: min(100%, 380px); justify-self: center; }
+.dt-intro h1 { font-family: var(--font-display), sans-serif; font-weight: 300; font-size: clamp(44px, 6.6vw, 100px); line-height: 1.1; letter-spacing: -0.04em; white-space: nowrap; margin: -0.17em 0 48px; }
+.dt-intro .dt-ko { font-family: var(--font-sans), sans-serif; font-weight: 400; }
+.dt-facts { grid-area: facts; align-self: end; }
+.dt-facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; border-top: 1px solid var(--line); padding: 16px 0; }
+.dt-facts div:last-child { border-bottom: 1px solid var(--line); }
+.dt-facts dt { color: var(--ink-2); flex: none; }
+.dt .dt-facts dd { font-size: 20px; line-height: 1.4; font-weight: 600; letter-spacing: -0.02em; text-align: right; text-wrap: balance; color: var(--ink); }
+
+.dt-dec { padding: 0 0 clamp(112px, 13vw, 184px); }
+.dt .dt-dec h2 { font-size: clamp(28px, 3.2vw, 46px); line-height: 1.28; }
+.dt-text { display: grid; grid-template-columns: 1fr 1.25fr; gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
+.dt-text dl { display: grid; gap: 24px; }
+.dt-text dl div { display: grid; grid-template-columns: 96px 1fr; gap: 16px; }
+.dt-text dt { font-weight: 600; font-size: 18px; line-height: 1.7; }
+.dt-text dd { font-size: 18px; line-height: 1.7; max-width: 32em; }
+
+.dt-shots { display: grid; gap: 24px 16px; margin-top: 64px; }
+.dt-shots figure { min-width: 0; display: flex; flex-direction: column; }
+.dt-shots figcaption { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
+.dt-shots figure > div { flex: 1; border-radius: 16px; overflow: hidden; background: #0b0f24; display: grid; place-items: center; }
+.dt-shots img { width: 100%; height: auto; }
+.dt-shots.is-stack { grid-template-columns: 1fr 1fr; }
+.dt-shots.is-stack figure:last-child { grid-column: 2; grid-row: 1 / 3; }
+.dt-shots.is-stack figure:last-child img { width: 66%; margin: 24px 0; }
+.dt-shots.is-wide { grid-template-columns: 1.75fr 1fr; }
+.dt-shots.is-wide figure:last-child img { width: auto; height: min(41vw, 640px); padding: 20px 0; }
+.dt-shots.is-wide figure:first-child img { height: 100%; object-fit: cover; }
+.dt-shots.is-half { grid-template-columns: 1fr 1fr; }
+.dt-shots.is-half img { width: auto; height: min(56vw, 760px); }
+.dt-shots.is-sheet { grid-template-columns: 0.936fr 0.7205fr; }
+
+.dt-dec table { width: 100%; border-collapse: collapse; margin-top: 48px; font-size: 18px; line-height: 1.6; }
+.dt-dec th, .dt-dec td { width: 50%; text-align: left; vertical-align: top; padding: 20px 32px 20px 0; border-bottom: 1px solid var(--line); }
+.dt-dec th { font-weight: 600; }
+.dt-res { margin-top: 48px !important; }
+.dt-res div { display: flex; justify-content: space-between; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); font-size: 18px; }
+.dt-res b { color: var(--ink); font-weight: 600; font-size: 22px; }
+.dt-team { margin-top: 32px !important; }
+.dt-team b { color: var(--ink); margin-right: 12px; }
+.dt-dec ul { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px clamp(24px, 4vw, 64px); }
+.dt-dec li b { display: block; font-size: 21px; line-height: 1.45; font-weight: 600; margin-bottom: 12px; }
+.dt-dec li span { font-size: 17px; line-height: 1.7; }
+.dt-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 72px !important; }
+
+@media (max-width: 760px) {
+  .dt-text, .dt-shots[class*="is-"], .dt-dec ul { grid-template-columns: minmax(0, 1fr); }
+  .dt-text dl div { grid-template-columns: 1fr; gap: 4px; }
+  .dt-shots { margin-top: 40px; }
+  .dt-shots.is-stack figure:last-child { grid-column: auto; grid-row: auto; }
+  .dt-shots.is-half { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .dt-shots.is-half img { width: 100%; height: 62vw; object-fit: cover; object-position: top; }
+  .dt-shots.is-wide figure:last-child img { width: 66%; height: auto; }
+  .dt-dec th, .dt-dec td { padding-right: 16px; }
+}
+.dt-text h2 { white-space: pre-line; }
+.dt-foot { padding-bottom: 120px; }
+.dt-foot a { display: inline-flex; align-items: center; min-height: 40px; font-size: 16px; color: var(--ink-2); }
+.dt-foot a:hover { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .dt-hero { height: 100svh; } }
+
+/* 설명글은 전부 16px · 줄 간격 1.4 (12/22, 레퍼런스 okgocorp.com 상세에서 잰 값: 16px / 22.4px, 문단 사이 12px). 제목과 기간 · 팀 값만 다름 */
+.dt :is(p, table, figcaption, .dt-facts dt, .dt-text dt, .dt-text dd, .dt-res div, .dt-res b, .dt-dec li b, .dt-dec li span, .dt-foot a) { font-size: 16px; line-height: 1.4; }
+.dt .dt-intro p { max-width: 41em; }
+.dt .dt-intro p + p { margin-top: 12px; }
+.dt .dt-text :is(p, dd) { max-width: 36em; }
+.dt .dt-text dl { gap: 20px; }
+@media (max-width: 760px) {
+  .dt-intro { grid-template: "text" "phone" "facts" / minmax(0, 1fr); gap: 40px; padding-bottom: 96px; }
+  .dt-intro > img { width: 76%; }
+  .dt .dt-intro h1 { font-size: 13vw; margin-bottom: 32px; }
+  .dt .dt-facts dd { font-size: 17px; }
+}

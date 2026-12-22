@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 김미영 포트폴리오 — MY SHAPE BENDS, MY CORE HOLDS.
 
-## Getting Started
+Product Designer 김미영의 포트폴리오 사이트예요. 모양은 휘어도 중심은 지킨다는 한 줄 소개를, 점과 은박 입자로 만든 ∞ 띠로 보여 줘요.
 
-First, run the development server:
+- 사이트: `[배포 뒤 주소 넣기]`
+- 연락: rlaaldud7361@gmail.com
+
+## 무엇이 있나
+
+| 페이지 | 내용 |
+| --- | --- |
+| `/` | 첫 화면 · 짧은 소개 · 프로젝트 3개 · 연락 |
+| `/about` | 소개 · 경력 · 학업 |
+| `/work` | 프로젝트 목록 |
+| `/work/sku` | 케이스 ① 스꾸: 친구들의 메시지를 3D 스노우볼 속 장식으로 모으는 서비스 (팀 3명) |
+| `/work/wau` | 케이스 ② 웨어아유: 외출 전 코디 고민을 돕는 AI 코디 진단 앱 (팀 5명) |
+
+## 만든 방법
+
+1. **정하기:** 회의에서 한 줄 소개, 색, 글꼴을 고르고 `brand.md`와 `DESIGN.md`에 적었어요.
+2. **비교하기:** 디자인 결정은 시안 여러 개를 화면으로 만들어 보고 골랐어요.
+3. **만들기:** 고른 안을 AI가 코드로 옮기고, 화면을 보며 고칠 곳을 짚었어요.
+4. **확인하기:** 1440 · 820 · 390px 등 여러 화면 폭에서 넘침, 빈 이미지, 오류를 검사했어요.
+5. **기록하기:** 맡긴 일마다 목표 · 프롬프트 · 결과 · 검증 · 수정 · 배운 점을 위임 로그에 남겼어요.
+
+사용한 기술: Next.js 16 · React 19 · TypeScript · CSS · WebGL(브라우저에서 3D와 입자를 그리는 기술)
+
+## AI 사용 지도
+
+| 부분 | 만든 도구 | 쓴 프롬프트 | 사람이 결정한 것 |
+| --- | --- | --- | --- |
+| 컨셉 · 소개 문구 | Claude Code | “brand 빈칸 먼저 고르자” | 한 줄 소개, 나를 설명하는 단어 3개, 대표 역량 3개. 첫 화면 한글 문구는 직접 다듬음 |
+| 디자인 규칙 | Claude Code + `DESIGN.md` | “문서 먼저 맞춰 주고, 이 프로젝트의 규칙을 먼저 정리해 줘” | 검정 바탕 · 흰 글자 · 전기 블루, 글꼴 2개 |
+| 첫 화면의 ∞ | Claude Code | “은박으로 된 부분의 빈틈을 조금 더 넣고 싶어” | 점에서 고운 은박으로 바꾸기, 키캡 모양 빼기, 비늘처럼 보이지 않는 빈틈 |
+| About | Claude Code + Codex | “한 항목씩 조금 더 천천히 자연스럽게 나타나도록 수정해줘” | 세 질문형 구성(Then · So · Now), 경력과 학업을 나누는 배치 |
+| 스꾸 케이스 | Claude Code | “어떤 부분을 고민해서 어떤 결정을 내렸는지가 잘 보이게 표현해줘” | 남길 시안, 고민 → 결정 → 이유 순서, 내 역할과 팀 역할 구분 |
+| 웨어아유 영상 | Claude Code + 블렌더 | “목업된 화면이 점점 확대되는 부분만” | 프로토타입 시연 대신 목업 확대 장면 쓰기 |
+| 분양 홈페이지 목업 | GPT · Codex | “노트북이랑 모바일 화면이 지금보다 조금 더 크게 보이게 해줘” | 세 가지 배치 중 화면 가득 채우는 안, 기기의 각도와 크기 |
+
+프롬프트 전체와 검증 과정: [`docs/위임로그/김미영.md`](docs/위임로그/김미영.md)
+
+## AI 실수를 잡아 고친 사례
+
+- **AI가 컨셉을 혼자 정했어요.** 정해진 컨셉을 후보로 내리고, AI는 선택지를 내고 고르는 일은 제가 하도록 규칙을 바꿨어요. (위임 로그 1)
+- **은박이 확대되면 비늘처럼 보였어요.** 화면을 직접 스크롤하다 발견해, 입자 사이에 빈틈을 넣었어요. (위임 로그 68)
+- **케이스 이미지가 깨져 보였어요.** 작은 화면을 늘려 쓴 것을 발견해, 보이는 크기의 2배 이상인 이미지로 바꿨어요. (위임 로그 78)
+
+## 실행하기
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+브라우저에서 http://localhost:3000 을 열어요.

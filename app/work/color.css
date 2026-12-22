@@ -1,0 +1,30 @@
+/* 색 띠 */
+.cb { display: flex; height: clamp(340px, 30vw, 460px); border-radius: 16px; overflow: hidden; border: 1px solid var(--line); clip-path: inset(0 calc((1 - var(--open, 1)) * 100%) 0 0 round 16px); }
+.cb > button { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 24px 16px; border: 0; text-align: left; font: 400 16px/1.4 var(--font-sans), sans-serif; cursor: pointer; transition: flex-grow .6s cubic-bezier(.22, 1, .36, 1), background-color .6s ease calc(var(--i) * 50ms), color .3s ease calc(var(--i) * 50ms + 150ms); }
+.cb > button[aria-expanded="true"] { flex-grow: 2.6; }
+.cb > button:focus-visible { outline: 3px solid var(--blue); outline-offset: -6px; }
+.cb strong { font-size: 20px; font-weight: 600; line-height: 1.25; min-height: 2.5em; }
+.cb > button > span { font-variant-numeric: tabular-nums; }
+.cb em { font-style: normal; margin-top: auto; width: 100%; }
+.cb em b { font-weight: 600; }
+/* 설명은 폭을 고정해 두어 칸이 넓어지는 동안 줄이 바뀌지 않음 */
+.cb em i { font-style: normal; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s cubic-bezier(.22, 1, .36, 1); }
+.cb em i span { display: block; overflow: hidden; width: 236px; opacity: 0; transition: opacity .25s; }
+.cb [aria-expanded="true"] em i { grid-template-rows: 1fr; }
+.cb [aria-expanded="true"] em i span { opacity: 1; transition: opacity .4s .25s; }
+.cb-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+.cb-tabs button { padding: 12px 20px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--ink); font: 500 16px/1.25 var(--font-sans), sans-serif; cursor: pointer; }
+.cb-tabs button[aria-pressed="true"] { background: var(--ink); color: #000; }
+@media (max-width: 1040px) {
+  .cb { flex-direction: column; height: auto; }
+  .cb > button, .cb > button[aria-expanded="true"] { flex: none; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 16px; }
+  .cb strong { min-height: 0; }
+  .cb > button > span { grid-column: 1; }
+  .cb em { grid-area: 1 / 2 / 4 / 3; margin: 0; text-align: right; width: auto; }
+  .cb em i { position: static; }
+  .cb em i span { width: clamp(170px, 40vw, 360px); }
+}
+@media (prefers-reduced-motion: reduce) { .cb, .cb * { transition: none !important; } }
+
+/* 상세 페이지 안에서 다음 묶음과의 간격 */
+.sd .cb { margin-bottom: 88px; }
