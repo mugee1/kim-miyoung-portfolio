@@ -97,76 +97,79 @@ function Timeline({ entries }: { entries: Entry[] }) {
 
 export default function About() {
   return (
-    <AboutMotion>
-      <header className="ab-hero">
-        <div className="ab-track">
-          <div className="ab-stage">
-            <Image className="ab-ribbon" src={ribbon} alt="" unoptimized />
-            <canvas className="fl-canvas" aria-hidden="true" />
-            <h1 lang="en">About me</h1>
-            <p className="ab-float"><span>처음 자리로 돌아왔지만</span> <span>이제는 이유를 압니다.</span></p>
-            <a className="cue" href="#intro">SCROLL TO EXPLORE <i aria-hidden="true">↓</i></a>
+    <>
+      <AboutMotion>
+        <header className="ab-hero">
+          <div className="ab-track">
+            <div className="ab-stage">
+              <Image className="ab-ribbon" src={ribbon} alt="" unoptimized />
+              <canvas className="fl-canvas" aria-hidden="true" />
+              <h1 lang="en">About me</h1>
+              <p className="ab-float"><span>처음 자리로 돌아왔지만</span> <span>이제는 이유를 압니다.</span></p>
+              <a className="cue" href="#intro">SCROLL TO EXPLORE <i aria-hidden="true">↓</i></a>
+            </div>
           </div>
+
+          <div className="ab-intro" id="intro">
+            <div className="ab-story">
+              <p className="ab-line"><span lang="en">Product Designer</span><strong>김미영</strong></p>
+              <h2>제 마음에 드는 시안도<br />한 번 더 묻고 정합니다.</h2>
+            </div>
+            <ol className="ab-steps">
+              {steps.map(({ when, title, body }) => (
+                <li key={when}>
+                  <span lang="en">{when}</span>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </header>
+
+        <div className="ab-history">
+          <section aria-labelledby="experience">
+            <h2 className="ab-heading" id="experience" lang="en">Experience</h2>
+            <Timeline entries={experience} />
+          </section>
+          <section className="ab-education" aria-labelledby="education">
+            <h2 className="ab-heading" id="education" lang="en">Education</h2>
+            <Timeline entries={education} />
+          </section>
         </div>
 
-        <div className="ab-intro" id="intro">
-          <div className="ab-story">
-            <p className="ab-line"><span lang="en">Product Designer</span><strong>김미영</strong></p>
-            <h2>제 마음에 드는 시안도<br />한 번 더 묻고 정합니다.</h2>
-          </div>
-          <ol className="ab-steps">
-            {steps.map(({ when, title, body }) => (
-              <li key={when}>
-                <span lang="en">{when}</span>
+        <section className="ab-decisions" aria-labelledby="decisions">
+          <h2 className="ab-heading" id="decisions" lang="en">How I decide</h2>
+          {decisions.map(({ project, image, href, title, body }, i) => (
+            <Link key={project} className="ab-case" href={href}>
+              <div className="ab-index"><span aria-hidden="true">0{i + 1}</span>{project}</div>
+              <div>
                 <h3>{title}</h3>
                 <p>{body}</p>
-              </li>
-            ))}
-          </ol>
+              </div>
+              <div className="ab-screen">
+                <Image src={image} fill alt="" sizes="(max-width: 900px) 92vw, 26vw" />
+              </div>
+            </Link>
+          ))}
+        </section>
+      </AboutMotion>
+
+      {/* 12/23 푸터는 첫 화면 · Work와 같은 Let's talk. 다 차면 Work로 */}
+      <section id="contact" className="contact contact--loop" aria-labelledby="contact-title">
+        <div className="wrap contact-in">
+          <h2 id="contact-title" className="contact-title">Let&apos;s talk.</h2>
+          <FooterLoop to="/work" name="Work" />
         </div>
-      </header>
-
-      <div className="ab-history">
-        <section aria-labelledby="experience">
-          <h2 className="ab-heading" id="experience" lang="en">Experience</h2>
-          <Timeline entries={experience} />
-        </section>
-        <section className="ab-education" aria-labelledby="education">
-          <h2 className="ab-heading" id="education" lang="en">Education</h2>
-          <Timeline entries={education} />
-        </section>
-      </div>
-
-      <section className="ab-decisions" aria-labelledby="decisions">
-        <h2 className="ab-heading" id="decisions" lang="en">How I decide</h2>
-        {decisions.map(({ project, image, href, title, body }, i) => (
-          <Link key={project} className="ab-case" href={href}>
-            <div className="ab-index"><span aria-hidden="true">0{i + 1}</span>{project}</div>
-            <div>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </div>
-            <div className="ab-screen">
-              <Image src={image} fill alt="" sizes="(max-width: 900px) 92vw, 26vw" />
-            </div>
-          </Link>
-        ))}
+        <div className="wrap contact-bar">
+          <div className="contact-sns">
+            <a href="https://www.instagram.com/ddutta.saidso/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.threads.com/@ddutta.saidso" target="_blank" rel="noopener noreferrer">Threads</a>
+          </div>
+          <a className="mail" href="mailto:rlaaldud7361@gmail.com">rlaaldud7361@gmail.com</a>
+          <div aria-hidden="true" />
+        </div>
       </section>
-
-      <footer>
-        <Link className="ab-next" href="/work" lang="en">
-          <span>Next</span>
-          Work
-          <svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="3">
-            <path d="M7 57 56 8M9 8h47v47" />
-          </svg>
-        </Link>
-        <FooterLoop to="/work" name="Work" bare />
-        <div className="ab-end">
-          <Link href="/">Kim Miyoung</Link>
-          <a href="mailto:rlaaldud7361@gmail.com">rlaaldud7361@gmail.com</a>
-        </div>
-      </footer>
-    </AboutMotion>
+    </>
   );
 }

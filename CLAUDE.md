@@ -21,7 +21,7 @@
 | `public/img/bando/ubora-*.webp` | 반월당역 반도유보라(`/#ubora`). 가로 · 정사각형 · 세로 사선 목업에 PC와 모바일 시안을 함께 배치. `app/page.tsx`의 picture로 선택, CSS로 10초간 5% 확대. 이전 `bando_reel_*.mp4`는 보관. 제작 과정은 `../docs/시안/UBORA_목업_제작기록.md` |
 | `public/video/crystal.mp4` · `.jpg` | (12/22부터 안 씀) About 크리스털 구슬 6초 반복(480px, 약 1.5MB). `scripts/crystal-ball.py`(블렌더, 180장 약 4분) → `scripts/crystal-glow.sh`(빛 번짐) → ffmpeg. 검은 배경이라 CSS `mix-blend-mode: screen`으로 얹음 |
 | `app/layout.tsx` | 글꼴(Unbounded `--font-display`, Pretendard `--font-sans`), 상단 바 |
-| `app/components/FooterLoop.tsx` | 푸터 ∞ 게이지: 페이지 끝에서 더 내리면 차고, 다 차면 다음 페이지로 (첫 화면 → `/about`, About → `/work`, Work → Contact 준비 중 `soon`, 12/23). `to` · `name` · `bare`(글자 없이 게이지만, About에서 씀). 멈추면 0으로 |
+| `app/components/FooterLoop.tsx` | 푸터 ∞ 게이지: 페이지 끝에서 더 내리면 차고, 다 차면 다음 페이지로 (첫 화면 → `/about`, About → `/work`, Work → Contact 준비 중 `soon`, 12/23). `to` · `name` · `bare`(글자 없이 게이지만, 이제 `/lab/about-grain`에서만 씀). 세 페이지 푸터는 모두 같은 Let's talk(12/23). 멈추면 0으로 |
 | `app/components/DotBridge.tsx` | 프로젝트 → 푸터 (12/22 은박 가루, WebGL2): UBORA 사진이 멈춰서 보이다가(`.case-next` 280svh) 아래쪽부터 가루로 날아가 푸터 ∞로 모인 뒤 사라짐(게이지는 `FooterLoop`의 선으로만). 움직이는 동안 `#contact`에 `is-gathering`(글자가 가루 위). 연락 섹션 밖에 둠 |
 | `app/components/Nav.tsx` | 가운데 알약 바, 지금 보는 섹션에 파란 점 |
 | `app/components/heroMotion.ts` · `dotPainter.ts` · `app/about/ribbonField.ts` | 예전 점 엔진, 은박을 못 그리는 기기의 랜딩에서만 씀(반응: 기울기 · 물결 · 스크롤 속도), 점 그리기(WebGL, 안 되면 2D), About 뫼비우스 띠 모양 (12/22) |
