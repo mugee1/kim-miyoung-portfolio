@@ -22,7 +22,7 @@ const IMG = "/img/wau/hi";
 type Shot = { k: string; t?: string; src: string; w: number; h: number; alt: string };
 const phone = (k: string, src: string, alt: string, t?: string): Shot => ({ k, t, src: `${src}.webp`, w: 1248, h: 2610, alt });
 
-const facts = [["Period", "2026.03.20 – 04.27"], ["Team", "5명"], ["Role", "비주얼 컨셉 리드\u00a0· 디자인 시스템 리드"], ["Tools", "Figma"], ["AI", "실무 중심 과정이라 리서치에서만 쓰도록 권고"], ["Output", "Figma 프로토타입"]];
+const facts = [["Period", "2026.03.20 – 04.27"], ["Team", "5명"], ["Role", "비주얼 컨셉 리드\u00a0· 디자인 시스템 리드"], ["Tools", "Figma · GPT"], ["AI", "리서치와 캐릭터 이미지에만 사용"], ["Output", "Figma 프로토타입"]];
 
 const survey = [
   ["68", "%", "옷을 고를 때 가장 고민되는 순간은 “외출 전 입고 나갈 옷을 정할 때”예요"],
@@ -38,7 +38,7 @@ const found = [
 
 const brand = [
   ["Name", "웨어아유, Wear R U", "Wear(입다)와 Where(어디)의 소리가 같은 점을 살려, ‘어디 가는지’와 ‘뭘 입을지’를 한 이름에 담았어요."],
-  ["Character", "고양이 ‘어니’", "‘어디 가니?’를 줄인 이름이에요. 옷걸이 모자를 씌워 옷을 다루는 서비스라는 것이 보이게 했어요."],
+  ["Character", "고양이 ‘어니’", "‘어디 가니?’를 줄인 이름이에요. AI가 낯설지 않도록 친근한 동물로 정하고, GPT로 모습을 만들었어요. 옷걸이 모자를 씌워 옷을 다루는 서비스라는 것이 보이게 했어요."],
   ["Color", "믿고 따를 수 있는 파랑", "코디 병원이라는 컨셉에 맞춰, 진단 결과에 믿음을 주는 파란색을 메인으로 정했어요."],
 ];
 
@@ -218,7 +218,7 @@ export default function WauCase() {
       </section>
 
       <section className="sd-sec">
-        <Head en="Logo" ko="‘옷’ 글자를 사람 모양으로 바꿔, 옷을 입고 약속 장소로 나가는 모습을 그렸어요. 비주얼 컨셉 리드로 참여해 팀과 함께 만들었어요." />
+        <Head en="Logo" ko="‘옷’ 글자를 사람 모양으로 바꿔, 옷을 입고 약속 장소로 나가는 모습을 그렸어요. 비주얼 컨셉 리드로서 심볼을 직접 만들었어요." />
         <div className="wl-panels">{logo.map((l) => <figure key={l.k}><div className={l.c}>{l.el}</div><figcaption><b>{l.k}</b><p>{l.t}</p></figcaption></figure>)}</div>
         <div className="wl-wide"><svg viewBox={WORD.box} role="img" aria-label="웨어아유 한글 로고"><path d={WORD.d} /></svg></div>
         <p className="wl-cap">한글 로고에도 신나서 뛰어가는 느낌을 담았어요.</p>
