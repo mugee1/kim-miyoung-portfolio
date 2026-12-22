@@ -429,6 +429,10 @@ main { position: relative; z-index: 1; }
 .loop-label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
 .loop:hover .loop-label, .loop:focus-visible .loop-label { color: var(--ink); }
 .loop:focus-visible { outline: 2px solid var(--blue); outline-offset: 6px; border-radius: 8px; }
+/* 12/23 아직 없는 다음 페이지(Work → Contact): 글자가 바뀌어도 높이가 그대로 */
+.loop--soon { border: 0; background: none; padding: 0; font-family: inherit; cursor: pointer; }
+.loop--soon .loop-label { height: 24px; line-height: 24px; }
+.loop--soon .loop-label[data-on] { font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--ink); }
 .loop-veil { position: fixed; inset: 0; z-index: 100; background: var(--bg); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
 .loop-veil.is-on { opacity: 1; }
 /* 12/21 PC에서만 줄바꿈 (About 설명 "… people: / I connect …") */
