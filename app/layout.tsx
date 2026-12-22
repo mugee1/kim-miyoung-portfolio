@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Unbounded } from "next/font/google";
 import "./globals.css";
 import Nav from "./components/Nav";
+import Splash from "./components/Splash";
 
 const pretendard = localFont({
   src: [
@@ -22,8 +23,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" data-scroll-behavior="smooth" className={`${pretendard.variable} ${display.variable}`}>
+    <html lang="ko" suppressHydrationWarning data-scroll-behavior="smooth" className={`${pretendard.variable} ${display.variable}`}>
       <body>
+        <Splash />
         <a className="skip" href="#main">본문으로 건너뛰기</a>
         <Nav />
         <main id="main">{children}</main>

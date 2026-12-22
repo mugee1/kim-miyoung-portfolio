@@ -57,7 +57,7 @@ export default function HeroFlow() {
 
     };
     const keysOf = (w: number) => w <= 1240 ? MOBILE_KEYS : KEYS;
-    return mountFoilRibbon(track.current!, cvRef.current!, (p, w) => {
+    const mount = () => mountFoilRibbon(track.current!, cvRef.current!, (p, w) => {
       words(p);
       // 글자가 위에 놓이는 장면에서는 은박을 어둡게, 설명이 옆으로 비킬 때는 밝게
       return { keys: keysOf(w), dim: -0.4 + 0.35 * seg(p, 0.04, 0.12) + 0.95 * seg(p, 0.44, 0.52) - 0.4 * seg(p, 0.76, 0.86) };
@@ -65,6 +65,16 @@ export default function HeroFlow() {
       words(p);
       return viewAt(p, keysOf(w), w, h);
     });
+
+    // 12/23 스플래시(Splash.tsx)의 선이 다 그려진 뒤에 점을 준비하고, 준비되면 스플래시를 걷음
+    let unmount: ReturnType<typeof mount>, raf = 0;
+    const start = () => {
+      unmount = mount();
+      raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => dispatchEvent(new Event("hero-ready"))); });
+    };
+    if (document.documentElement.dataset.splash === "on") addEventListener("splash-held", start, { once: true });
+    else start();
+    return () => { removeEventListener("splash-held", start); cancelAnimationFrame(raf); unmount?.(); };
   }, []);
 
   return (

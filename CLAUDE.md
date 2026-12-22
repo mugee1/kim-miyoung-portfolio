@@ -23,6 +23,7 @@
 | `app/layout.tsx` | 글꼴(Unbounded `--font-display`, Pretendard `--font-sans`), 상단 바 |
 | `app/components/FooterLoop.tsx` | 푸터 ∞ 게이지: 페이지 끝에서 더 내리면 차고, 다 차면 다음 페이지로 (첫 화면 → `/about`, About → `/work`, Work → Contact 준비 중 `soon`, 12/23). `to` · `name` · `bare`(글자 없이 게이지만, 이제 `/lab/about-grain`에서만 씀). 세 페이지 푸터는 모두 같은 Let's talk(12/23). 멈추면 0으로 |
 | `app/components/DotBridge.tsx` | 프로젝트 → 푸터 (12/22 은박 가루, WebGL2): UBORA 사진이 멈춰서 보이다가(`.case-next` 280svh) 아래쪽부터 가루로 날아가 푸터 ∞로 모인 뒤 사라짐(게이지는 `FooterLoop`의 선으로만). 움직이는 동안 `#contact`에 `is-gathering`(글자가 가루 위). 연락 섹션 밖에 둠 |
+| `app/components/Splash.tsx` | 첫 접속 스플래시 A안 (12/23). `<html data-splash>` on → held → out. `HeroFlow`는 held가 되면 점을 준비하고 `hero-ready`를 보내 스플래시를 걷음. 한 번 본 기록은 sessionStorage `splash` |
 | `app/components/Nav.tsx` | 가운데 알약 바, 지금 보는 섹션에 파란 점. Contact는 누르면 준비 중 팝업(`SoonPopup.tsx`, `FooterLoop`의 `soon`과 같이 씀, 12/23) |
 | `app/components/heroMotion.ts` · `dotPainter.ts` · `app/about/ribbonField.ts` | 예전 점 엔진, 은박을 못 그리는 기기의 랜딩에서만 씀(반응: 기울기 · 물결 · 스크롤 속도), 점 그리기(WebGL, 안 되면 2D), About 뫼비우스 띠 모양 (12/22) |
 | `app/components/foilRibbon.ts` | 랜딩 ∞ · About 띠가 같이 쓰는 은박 (12/22, 고운 모래 입자 + 진주색 은박). WebGL2로 자리 · 빛 · 그림자 계산, `intro`가 true면 랜딩(흩어짐 → 구 → ∞, 가벼운 빛 계산). 느리면 해상도를 스스로 낮춤. 안 되면 랜딩은 예전 점, About은 정지 그림. 셰이더 · 명령 뒤에 한 줄 주석을 붙일 때 같은 줄의 다음 명령을 가리지 않게 주의 |
