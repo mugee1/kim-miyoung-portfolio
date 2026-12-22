@@ -42,20 +42,21 @@ main { position: relative; z-index: 1; }
 }
 .bar.is-scrolled .bar-pill { background: rgba(8, 10, 16, 0.86); border-color: rgba(111, 168, 255, 0.34); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
 .bar a { white-space: nowrap; }
+.bar-links button { border: 0; background: none; font: inherit; letter-spacing: inherit; text-transform: inherit; white-space: nowrap; cursor: pointer; }
 .bar-me { font-weight: 400; color: var(--ink); padding: 10px 0; }
 .bar-links { display: flex; align-items: center; gap: clamp(4px, 1.4vw, 14px); }
-.bar-links a:not(.bar-cta) {
+.bar-links > :not(.bar-cta) {
   position: relative; display: inline-flex; align-items: center; min-height: 40px; padding: 0 10px 0 18px;
   color: var(--ink-2); transition: color 0.25s ease;
 }
-.bar-links a:not(.bar-cta)::before {
+.bar-links > :not(.bar-cta)::before {
   content: ""; position: absolute; left: 6px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%;
   background: var(--blue); transform: scale(0); transition: transform 0.35s cubic-bezier(.3,1.6,.5,1);
 }
-.bar-links a:not(.bar-cta):hover { color: var(--ink); }
-.bar-links a:not(.bar-cta):hover::before { transform: scale(0.6); }
-.bar-links a.is-on { color: var(--ink); }
-.bar-links a.is-on::before { transform: scale(1); }
+.bar-links > :not(.bar-cta):hover { color: var(--ink); }
+.bar-links > :not(.bar-cta):hover::before { transform: scale(0.6); }
+.bar-links > .is-on { color: var(--ink); }
+.bar-links > .is-on::before { transform: scale(1); }
 .bar-cta {
   display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; border-radius: 999px;
   background: var(--blue); color: #000; font-weight: 400;
@@ -68,14 +69,14 @@ main { position: relative; z-index: 1; }
   .bar { top: 12px; padding: 0 10px; }
   .bar-pill { gap: 6px; padding-left: 14px; font-size: 11px; letter-spacing: 0.03em; }
   .bar-links { gap: 0; }
-  .bar-links a:not(.bar-cta) { padding: 0 8px 0 14px; }
-  .bar-links a:not(.bar-cta)::before { left: 4px; }
+  .bar-links > :not(.bar-cta) { padding: 0 8px 0 14px; }
+  .bar-links > :not(.bar-cta)::before { left: 4px; }
   .bar-cta { padding: 0 14px; }
 }
 @media (max-width: 350px) {
   .bar-pill { font-size: 10px; letter-spacing: 0; padding-left: 12px; gap: 2px; }
-  .bar-links a:not(.bar-cta) { padding: 0 5px 0 11px; }
-  .bar-links a:not(.bar-cta)::before { left: 3px; width: 5px; height: 5px; margin-top: -2.5px; }
+  .bar-links > :not(.bar-cta) { padding: 0 5px 0 11px; }
+  .bar-links > :not(.bar-cta)::before { left: 3px; width: 5px; height: 5px; margin-top: -2.5px; }
   .bar-cta { padding: 0 11px; }
 }
 

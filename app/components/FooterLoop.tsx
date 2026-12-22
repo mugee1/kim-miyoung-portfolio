@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
+import SoonPopup from "./SoonPopup";
 
 /*
   12/21 푸터 B안 (레퍼런스 okgocorp.com 하단): Let's talk + ∞ 게이지.
@@ -71,7 +72,7 @@ export default function FooterLoop({ to = "/about", name = "About", bare = false
     };
 
     const push = (dy: number, need = NEED, wait = IDLE, gap = 2) => {
-      if (busy || dy <= 0 || !atEnd(gap)) return;
+      if (busy || dy <= 0 || !atEnd(gap) || document.querySelector("dialog[open]")) return; // 팝업이 떠 있으면 뒤에서 차지 않게
       last = performance.now();
       idle = wait;
       v = Math.min(1, v + dy / need);
@@ -138,14 +139,7 @@ export default function FooterLoop({ to = "/about", name = "About", bare = false
           {gauge}
           <span className="loop-label">Next · {name}</span>
         </button>
-        {/* 닫기 버튼 · Esc · 팝업 바깥을 누르면 닫힘 */}
-        <dialog className="soon-pop" ref={pop} aria-labelledby="soon-pop-title" onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
-          <div className="soon-pop-in">
-            <p className="soon-pop-name">{name}</p>
-            <h2 id="soon-pop-title" className="soon-pop-title">준비 중이에요</h2>
-            <button type="button" className="soon-pop-close" onClick={() => pop.current?.close()}>닫기</button>
-          </div>
-        </dialog>
+        <SoonPopup name={name} ref={pop} />
       </>
     );
   }
