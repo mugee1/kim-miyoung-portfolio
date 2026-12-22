@@ -47,3 +47,6 @@ next-env.d.ts
 /public/img/wau/0[67].png
 /public/img/wau/mvp.png
 /public/img/wau/v[34]_*.png
+
+.vercel
+.env*

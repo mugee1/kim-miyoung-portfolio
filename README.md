@@ -2,7 +2,7 @@
 
 Product Designer 김미영의 포트폴리오 사이트예요. 모양은 휘어도 중심은 지킨다는 한 줄 소개를, 점과 은박 입자로 만든 ∞ 띠로 보여 줘요.
 
-- 사이트: `[배포 뒤 주소 넣기]`
+- 사이트: https://kim-miyoung-portfolio.vercel.app
 - 연락: rlaaldud7361@gmail.com
 
 ## 무엇이 있나
