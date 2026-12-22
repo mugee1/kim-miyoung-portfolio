@@ -466,7 +466,7 @@ main { position: relative; z-index: 1; }
 .ab :is(h1, h2, h3, p, ol) { margin: 0; }
 .ab :is(h2, h3, strong) { font-weight: 600; letter-spacing: -.035em; }
 .ab p { font-size: clamp(16px, 1.3vw, 18px); color: var(--ink-2); letter-spacing: -.015em; line-height: 1.65; text-wrap: pretty; }
-.ab :is(h1, .ab-heading, .ab-line [lang], .ab-steps [lang], .ab-period, .ab-earlier h3, .ab-index, .ab-next, .ab-end) {
+.ab :is(h1, .ab-heading, .ab-line [lang], .ab-steps [lang], .ab-period, .ab-index, .ab-next, .ab-end) {
   font-family: var(--font-display), sans-serif;
   font-weight: 300;
 }
@@ -522,10 +522,8 @@ main { position: relative; z-index: 1; }
 .ab-timeline h3 span { display: block; font-size: 16px; font-weight: 400; color: var(--ink-2); letter-spacing: -.015em; margin-top: 8px; }
 .ab-education h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: clamp(18px, 1.5vw, 22px); }
 .ab-education h3 span { margin: 0; }
-.ab-timeline p, .ab-earlier p { max-width: 510px; margin-top: 8px; }
-.ab-earlier { margin-top: 48px; padding: 24px 0 0 var(--ab-indent); border-top: 1px solid var(--line); }
-.ab-earlier h3 { font-size: 18px; }
-.ab-earlier p, .ab-education p { font-size: 16px; }
+.ab-timeline p { max-width: 510px; margin-top: 8px; }
+.ab-education p { font-size: 16px; }
 
 .ab-decisions .ab-heading { font-size: clamp(38px, 5.7vw, 96px); }
 .ab-case {
@@ -569,8 +567,7 @@ main { position: relative; z-index: 1; }
   .ab-history { grid-template-columns: 1fr; gap: var(--ab-space); padding-inline: 0; }
   .ab-education { margin-top: 0; }
   .ab-timeline li:not(:last-child) { padding-bottom: 32px; }
-  .ab-earlier { margin-top: 32px; }
-  .ab-timeline h3 span, .ab-earlier p { font-size: 15px; }
+  .ab-timeline h3 span { font-size: 15px; }
   .ab-period { font-size: 12px; }
   .ab-end { font-size: clamp(10px, 2.9vw, 14px); }
 }

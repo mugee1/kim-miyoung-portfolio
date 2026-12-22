@@ -130,10 +130,6 @@ export default function About() {
         <section aria-labelledby="experience">
           <h2 className="ab-heading" id="experience" lang="en">Experience</h2>
           <Timeline entries={experience} />
-          <div className="ab-earlier">
-            <h3 lang="en">Before design</h3>
-            <p>영진전문대학 사회복지과를 졸업한 뒤, 대구시지노인병원 재가노인지원센터에서 방문요양 서비스 운영과 고객 상담을 맡았습니다.</p>
-          </div>
         </section>
         <section className="ab-education" aria-labelledby="education">
           <h2 className="ab-heading" id="education" lang="en">Education</h2>

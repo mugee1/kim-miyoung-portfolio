@@ -22,7 +22,7 @@ const compact: Key[] = [
 // 양쪽 연표가 같은 간격을 공유한다. 여러 번의 스크롤로 들어온 항목도 한 번에 하나씩만 시작한다.
 function revealHistory(article: HTMLElement) {
   const items = article.querySelectorAll<HTMLElement>(
-    ".ab-history .ab-heading, .ab-timeline li, .ab-earlier"
+    ".ab-history .ab-heading, .ab-timeline li"
   );
   const waiting = new Set<HTMLElement>();
   let timer: number | undefined;
