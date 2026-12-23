@@ -83,21 +83,10 @@ main { position: relative; z-index: 1; }
 .wrap { width: 100%; padding: 0 var(--edge); }
 .label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 24px; font-weight: 400; }
 
-/* 12/23 스플래시 A안 (components/Splash.tsx): 점 → 곧은 선 → ∞. 첫 화면 글자는 스플래시가 사라질 때 들어옴 */
-.splash { display: none; position: fixed; inset: 0; z-index: 100; place-items: center; background: var(--bg); }
-[data-splash] .splash { display: grid; }
-[data-splash="out"] .splash { opacity: 0; pointer-events: none; transition: opacity .5s ease; }
-.splash-mark { position: relative; width: clamp(180px, 26vw, 420px); }
-.splash svg { display: block; width: 100%; overflow: visible; }
-.splash path { fill: none; stroke: var(--ink); stroke-width: 2px; vector-effect: non-scaling-stroke; transform-box: view-box; transform-origin: 50% 50%; animation: splash-bend 1.45s .25s both; }
-.splash i { position: absolute; left: 50%; top: 50%; width: clamp(12px, 1.7vw, 26px); aspect-ratio: 1; border-radius: 50%; background: var(--blue); translate: -50% -50%; animation: splash-dot .35s cubic-bezier(.3, 1.6, .5, 1) both; }
-[data-splash]:not([data-splash="out"]) :is(.marquee, .hero-foot) { animation-name: none; opacity: 0; }
-@keyframes splash-dot { from { transform: scale(0); } }
-@keyframes splash-bend {
-  0% { transform: scale(0, 0); animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
-  42% { transform: scale(1.25, 0); animation-timing-function: cubic-bezier(.5, 0, .1, 1); }
-  100% { transform: scale(1, 1); }
-}
+/* 12/23 여는 장면 (components/Splash.tsx · HeroFlow.tsx opening): 은박에서 물러나는 동안 상단 바와 글자를 숨겼다가 들어오게 함 */
+[data-splash="on"] :is(.marquee, .hero-foot) { animation-name: none; opacity: 0; }
+[data-splash="on"] .bar { opacity: 0; }
+[data-splash="out"] .bar { transition: opacity 1s ease; }
 
 /* 1. hero */
 .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; }

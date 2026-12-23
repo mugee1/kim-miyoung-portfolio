@@ -141,7 +141,7 @@ vec3 foilColor(vec3 p, vec3 n, float open) {
 }`;
 
 const DRAW_V = PLACE + `
-uniform float dpr;
+uniform float dpr, shiftSkin;
 flat out vec3 center; flat out vec3 surface; flat out float radius; flat out vec3 lx, ly, lf; flat out float px; flat out float grainId;
 flat out vec3 foil, dented;
 float hash(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
@@ -162,7 +162,7 @@ void main() {
   // ∞일 때는 관, 띠일 때는 띠의 겉면을 따라 무늬가 이어지게
   float twist = seat.y + u * .5; // 관은 한 바퀴에 반 번 비틀려 있다
   skin = mix(vec3(cos(u) * (1.1 + .3 * cos(twist)), sin(u) * (1.1 + .3 * cos(twist)), .3 * sin(twist)), skin, m);
-  skin = mix(onSphere() * 1.1, skin, formed);
+  skin = mix(onSphere() * 1.1, skin, formed) + shiftSkin; // 랜딩의 구에서 무늬가 직선으로 끊겨 보이지 않게 옮김
   vec3 dent = vec3(cloud(skin * 2.6 + 3.), cloud(skin * 2.6 + 17.), cloud(skin * 2.6 + 31.)) - .5;
   dented = normalize(surface + dent * 1.5);
   foil = vec3(smoothstep(.36, .64, cloud(skin * 3.1 + 50.)), noise(vec3(cos(u) * 5., sin(u) * 5., abs(e) * 34.)), cloud(skin * 9. + 70.));
@@ -201,26 +201,34 @@ void main() {
 }`;
 
 type Scene = { keys: Key[]; dim: number };
-export function mountFoilRibbon(track: HTMLElement, cv: HTMLCanvasElement, compose: (p: number, w: number, h: number) => Scene, intro = false) {
+// 여는 장면(12/23): o초일 때 얼마나 가까이(zoom) · 밝게(light) · 알갱이 사이를 벌려(air) 볼지, 처음 나타나는 정도(fade), 구가 ∞로 바뀌기 시작하는 때(wait)
+export type Shot = { zoom: number; light: number; air: number; fade: number; wait: number; speed?: number };
+export function mountFoilRibbon(track: HTMLElement, cv: HTMLCanvasElement, compose: (p: number, w: number, h: number) => Scene, intro = false, open?: (o: number, w: number, h: number) => Shot) {
   const gl = cv.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true });
   if (!gl) return;
   const small = innerWidth < 760, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const N = small ? (intro ? 120000 : 75000) : intro ? 600000 : 260000, seats = scatter(N, intro ? 4 : 0.7), rad = small ? 0.0098 : intro ? 0.0053 : 0.0058;
+  const N = small ? (intro ? 120000 : 75000) : intro ? 600000 : 260000, rad = small ? 0.0098 : intro ? 0.0053 : 0.0058;
 
+  // 그리는 프로그램 두 개를 한꺼번에 맡기고 나서 확인한다 (하나씩 확인하면 그때마다 기다려서 첫 화면이 늦어짐)
+  const parts: [WebGLProgram, WebGLShader[]][] = [];
   const build = (v: string, f: string) => {
+    const shaders: WebGLShader[] = [];
     const program = gl.createProgram();
     for (const [type, code] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]] as const) {
       const s = gl.createShader(type)!;
       gl.shaderSource(s, code); gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
-      gl.attachShader(program, s);
+      gl.attachShader(program, s); shaders.push(s);
     }
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(program));
+    parts.push([program, shaders]);
     const seen = new Map<string, WebGLUniformLocation | null>();
     return { program, at: (name: string) => { if (!seen.has(name)) seen.set(name, gl.getUniformLocation(program, name)); return seen.get(name)!; } };
   };
   const cast = build(SHADOW_V, SHADOW_F), paint = intro ? build(LITE_V, LITE_F) : build(DRAW_V, DRAW_F);
+  const seats = scatter(N, intro ? 4 : 0.7); // 프로그램이 준비되는 동안 계산
+  for (const [program, shaders] of parts) {
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(program), ...shaders.map((x) => gl.getShaderInfoLog(x)));
+  }
 
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, seats, gl.STATIC_DRAW);
@@ -264,7 +272,7 @@ export function mountFoilRibbon(track: HTMLElement, cv: HTMLCanvasElement, compo
   addEventListener("click", onClick);
   document.addEventListener("pointerleave", onLeave);
 
-  let T = 0, last = performance.now(), raf = 0, rush = 0, lastTop: number | null = null;
+  let O = 0, T = 0, last = performance.now(), raf = 0, rush = 0, lastTop: number | null = null;
   const frame = (now: number) => {
     raf = requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -278,9 +286,12 @@ export function mountFoilRibbon(track: HTMLElement, cv: HTMLCanvasElement, compo
     rush += (Math.min(3.5, speed / 700) - rush) * Math.min(1, dt * 4);
     T += reduce ? 0 : dt * (1 + rush);
     const p = clamp(-box.top / Math.max(1, box.height - innerHeight));
-    const { keys, dim } = compose(p, w, h), view = viewAt(p, keys, w, h), m = intro ? 0 : seg(p, 0.08, 0.46);
+    const { keys, dim } = compose(p, w, h), view = viewAt(p, keys, w, h), near = clamp((view.s - 1.3) / 1);
+    const shot = open?.(O, w, h);
+    if (shot) { O += dt * (shot.speed ?? 1); view.s *= shot.zoom; }
+    const m = intro ? 0 : seg(p, 0.08, 0.46);
     // 시작 모양은 약 4초면 ∞. 바로 스크롤하면 그만큼 앞당긴다
-    const t = !intro || reduce ? T_END : Math.max(T, clamp(p / 0.08) * T_END);
+    const t = !intro || reduce ? T_END : Math.max(shot ? STARTS[1] + MORPH + Math.max(0, O - shot.wait) : T, clamp(p / 0.08) * T_END);
     const ball = clamp((t - STARTS[1]) / MORPH), loop = clamp((t - STARTS[2]) / MORPH);
     const soft = (x: number) => 0.5 - Math.cos(Math.PI * x) / 2, turnTo = (a: number, b: number) => (a + (b - a) * soft(loop)) * soft(ball);
 
@@ -297,10 +308,9 @@ export function mountFoilRibbon(track: HTMLElement, cv: HTMLCanvasElement, compo
       gl.uniform1f(at("m"), m); gl.uniform1f(at("flow"), (T * 0.1) % (TAU * 2)); gl.uniform1f(at("time"), T % (TAU * 100));
       gl.uniform1f(at("rad"), rad); gl.uniform1f(at("scale"), S * view.s); gl.uniform1f(at("touch"), touch);
       gl.uniform2f(at("born"), ball, loop); gl.uniform2f(at("field"), w / 2 / S * 1.05, h / 2 / S * 1.05);
-      const near = clamp((view.s - 1.3) / 1);
       gl.uniform1f(at("loose"), intro ? 0.5 - 0.48 * near : 1 - 0.45 * m); gl.uniform1f(at("near"), near);
       // 랜딩은 가까이 갈수록 가루 사이를 벌린다. 그림자는 빈틈 없이 계산해야 얼룩지지 않는다
-      gl.uniform1f(at("air"), intro && program === paint.program ? 0.7 + 0.3 * near : 0); gl.uniform1f(at("fuzz"), 0.2); gl.uniform1f(at("speck"), small ? 0.38 : 0.25);
+      gl.uniform1f(at("air"), intro && program === paint.program ? (0.7 + 0.3 * near) * (shot?.air ?? 1) : 0); gl.uniform1f(at("fuzz"), 0.2); gl.uniform1f(at("speck"), small ? 0.38 : 0.25);
       gl.uniform2f(at("rot"), rx, ry); gl.uniform2f(at("size"), w, h); gl.uniform2f(at("shift"), view.x, view.y);
       gl.uniform2f(at("mouse"), sx, sy); gl.uniform3fv(at("waves"), wave);
       gl.uniform3f(at("lamp"), -1.9 + lx * 3.4, -2.1 + ly * 2.4, -2.5);
@@ -313,7 +323,7 @@ export function mountFoilRibbon(track: HTMLElement, cv: HTMLCanvasElement, compo
     gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);
     gl.bindTexture(gl.TEXTURE_2D, map); set(paint);
     // 입자가 작아서 밝게
-    gl.uniform1f(paint.at("dpr"), dpr); gl.uniform1f(paint.at("dim"), (0.45 + 0.55 * dim) * 2.3); gl.uniform1i(paint.at("shade"), 0);
+    gl.uniform1f(paint.at("dpr"), dpr); gl.uniform1f(paint.at("dim"), (0.45 + 0.55 * (dim + (shot?.light ?? 0))) * 2.3 * (shot?.fade ?? 1)); gl.uniform1f(paint.at("shiftSkin"), intro ? 7 : 0); gl.uniform1i(paint.at("shade"), 0);
     gl.drawArrays(gl.POINTS, 0, N);
   };
   raf = requestAnimationFrame(frame);

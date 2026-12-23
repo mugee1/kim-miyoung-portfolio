@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { mountFoilRibbon } from "./foilRibbon";
+import { mountFoilRibbon, type Shot } from "./foilRibbon";
 import { mountHeroMotion, seg, viewAt, type Key } from "./heroMotion";
 
 /*
@@ -24,6 +24,25 @@ const KEYS: Key[] = [
 ];
 // 휴대폰: 옆으로 비킬 자리가 없어서, 설명 · 마지막 글자가 나올 때 ∞를 위로 올림
 const MOBILE_KEYS: Key[] = KEYS.map(([p, s, , y, rx, ry]) => [p, Math.min(s, 2.2), 0, p >= 0.54 ? -0.17 : y, rx, ry]);
+
+/*
+  여는 장면 (12/23 "은박에서 물러나기"): 은박을 화면 가득 가까이 보다가 물러나면 둥근 은박 → 문장 → ∞
+  첫 접속에만(Splash.tsx가 정함). 누르거나 스크롤하면 빨리 감는다
+*/
+const HOLD = 0.3, BACK = 2.7;
+const ease = (x: number) => x * x * x * (x * (x * 6 - 15) + 10);
+function opening(): (o: number, w: number, h: number) => Shot {
+  const root = document.documentElement;
+  let shown = false, speed = 1;
+  addEventListener("splash-skip", () => { speed = 6; }, { once: true });
+  return (o, w, h) => {
+    if (!shown && o > BACK - 0.55) { shown = true; dispatchEvent(new Event("splash-text")); }
+    if (root.dataset.splash !== "on" && !shown) speed = 6; // 기다리다 글자가 먼저 나온 경우
+    const k = ease(seg(o, HOLD, BACK)), ball = Math.min(w * (w < 760 ? 0.235 : 0.2), h * 0.3);
+    const far = Math.max(2.9, (Math.hypot(w, h) / 2 / ball) * 0.86); // 은박이 화면을 채우는 거리
+    return { zoom: far ** (1 - k), light: 0.3 * (1 - seg(o, BACK - 0.9, BACK + 0.3)), air: 0.5 + 0.5 * k, fade: seg(o, 0, 0.45), wait: BACK + 0.9, speed: o < BACK ? speed : 1 };
+  };
+}
 
 export default function HeroFlow() {
   const track = useRef<HTMLDivElement>(null);
@@ -57,24 +76,16 @@ export default function HeroFlow() {
 
     };
     const keysOf = (w: number) => w <= 1240 ? MOBILE_KEYS : KEYS;
-    const mount = () => mountFoilRibbon(track.current!, cvRef.current!, (p, w) => {
+    const open = document.documentElement.dataset.splash === "on" ? opening() : undefined;
+    const foil = mountFoilRibbon(track.current!, cvRef.current!, (p, w) => {
       words(p);
       // 글자가 위에 놓이는 장면에서는 은박을 어둡게, 설명이 옆으로 비킬 때는 밝게
       return { keys: keysOf(w), dim: -0.4 + 0.35 * seg(p, 0.04, 0.12) + 0.95 * seg(p, 0.44, 0.52) - 0.4 * seg(p, 0.76, 0.86) };
-    }, true) ?? mountHeroMotion(track.current!, cvRef.current!, (p, w, h) => { // 은박을 그릴 수 없는 기기는 예전 점으로
-      words(p);
-      return viewAt(p, keysOf(w), w, h);
-    });
-
-    // 12/23 스플래시(Splash.tsx)의 선이 다 그려진 뒤에 점을 준비하고, 준비되면 스플래시를 걷음
-    let unmount: ReturnType<typeof mount>, raf = 0;
-    const start = () => {
-      unmount = mount();
-      raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => dispatchEvent(new Event("hero-ready"))); });
-    };
-    if (document.documentElement.dataset.splash === "on") addEventListener("splash-held", start, { once: true });
-    else start();
-    return () => { removeEventListener("splash-held", start); cancelAnimationFrame(raf); unmount?.(); };
+    }, true, open);
+    if (foil) return foil;
+    // 은박을 그릴 수 없는 기기는 예전 점으로, 여는 장면 없이 바로
+    dispatchEvent(new Event("splash-text"));
+    return mountHeroMotion(track.current!, cvRef.current!, (p, w, h) => { words(p); return viewAt(p, keysOf(w), w, h); });
   }, []);
 
   return (
