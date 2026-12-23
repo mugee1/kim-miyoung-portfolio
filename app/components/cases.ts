@@ -7,12 +7,12 @@ export const WAU_NAME = "WEAR R U";
 export const BANDO_NAME = "UBORA";
 
 /* 상세가 있는 프로젝트, 최신순 (12/23). Work 목록(WorkIndex의 ITEMS)과 같은 순서로 두고, 새 프로젝트는 맨 위에 넣음.
-   맨 아래 NEXT PROJECT가 이 순서를 따름: Work → 첫 번째(최신), 상세 → 그다음, 마지막 → 다시 첫 번째 */
+   맨 아래 NEXT PROJECT가 이 순서를 따름: Work → 첫 번째(최신), 상세 → 그다음. 마지막 프로젝트 상세에는 NEXT PROJECT를 넣지 않음 (UBORA는 상세가 없어서 웨어아유가 마지막) */
 export const PROJECTS = [
   { id: "sku", to: "/work/sku", name: "스꾸" },
   { id: "wau", to: "/work/wau", name: "웨어아유" },
 ];
-export function nextProject(id?: string) {
-  const { to, name } = PROJECTS[(PROJECTS.findIndex((p) => p.id === id) + 1) % PROJECTS.length];
+export function nextProject(id?: "sku") {
+  const { to, name } = PROJECTS[PROJECTS.findIndex((p) => p.id === id) + 1];
   return { to, name, label: "Next Project" };
 }

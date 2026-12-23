@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ReelVideo from "../../components/ReelVideo";
-import { WAU_NAME, nextProject } from "../../components/cases";
+import { WAU_NAME } from "../../components/cases";
 import ScrollVars from "../../components/ScrollVars";
-import FooterLoop from "../../components/FooterLoop";
 import ContactSection from "../../components/ContactSection";
 import TextDrift from "../../components/TextDrift";
 import ColorBand, { type Swatch } from "../../components/ColorBand";
@@ -279,7 +278,7 @@ export default function WauCase() {
       <nav className="dt-foot" aria-label="케이스 이동"><Link href="/work" lang="en">← Work</Link></nav>
 
     </article>
-    <ContactSection detail><FooterLoop {...nextProject("wau")} /></ContactSection>
+    <ContactSection detail />
     </>
   );
 }

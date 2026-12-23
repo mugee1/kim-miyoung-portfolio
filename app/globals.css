@@ -715,9 +715,14 @@ main { position: relative; z-index: 1; }
 /* 12/22 스꾸 세로 영상은 모든 장면 맨 위에 잘린 제목 줄 · 알림 알약, 몇 장면 맨 아래에 회색 바가 있어서 카드에서 위 약 12% · 아래 약 6%를 가림 */
 .wk-media--crop-top img, .wk-media--crop-top video { top: -15%; height: 123%; }
 
-/* 12/23 연락 부분 A-1안 (components/ContactSection.tsx · CopyMail.tsx): 제목 → 이메일 + 복사 아이콘 → ∞ 게이지, 아래 줄은 SNS만 가운데 */
-.contact--loop .contact-bar { grid-template-columns: 1fr; justify-items: center; }
-.contact--loop .contact-sns { justify-self: center; }
+/* 12/23 연락 부분 A-1안 (components/ContactSection.tsx · CopyMail.tsx): 제목 → 이메일 + 복사 아이콘 → ∞ 게이지, 아래 줄은 SNS 왼쪽 끝 · TOP 오른쪽 끝 */
+.contact--loop .contact-bar { grid-template-columns: 1fr auto; }
+.contact--loop .contact-sns { justify-self: start; }
+@media (max-width: 760px) { .contact--loop .contact-sns { gap: 16px; } }
+.top-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; touch-action: manipulation; }
+.top-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.top-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+@media (hover: hover) { .top-btn:hover { color: var(--blue); } }
 .cm { margin-top: 32px; }
 .cm-row { display: flex; align-items: center; justify-content: center; gap: 4px; padding-left: 48px; } /* 왼쪽 48px = 아이콘 칸 + 간격, 이메일이 제목과 같은 가운데에 오게 */
 .cm-copy { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink-2); cursor: pointer; touch-action: manipulation; }

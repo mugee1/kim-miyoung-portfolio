@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import CopyMail from "./CopyMail";
+import TopButton from "./TopButton";
 
 /*
   페이지 맨 아래 연락 부분 (12/23 A-1안, 시안 /lab/contact/a1). 다섯 페이지가 같이 씀. 상단 바 Contact가 여기로 내려옴.
@@ -20,6 +21,7 @@ export default function ContactSection({ detail = false, children }: { detail?: 
           <a href="https://www.instagram.com/ddutta.saidso/" target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href="https://www.threads.com/@ddutta.saidso" target="_blank" rel="noopener noreferrer">Threads</a>
         </div>
+        <TopButton />
       </div>
     </section>
   );
