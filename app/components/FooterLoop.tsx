@@ -18,8 +18,8 @@ const IDLE = 140; // 이만큼(ms) 입력이 없으면 0으로 돌아가기 시�
 const TOUCH_NEED = 280; // 손가락으로 밀어야 하는 거리(px)
 const TOUCH_IDLE = 700; // 손을 뗀 뒤 0으로 돌아가기 시작할 때까지(ms)
 
-/* to: 다 차면 갈 페이지, name: 그 페이지 이름, bare: 바로 위에 같은 링크가 있을 때 글자를 빼고 게이지만, soon: 아직 없는 페이지라 이동하지 않고 준비 중 팝업을 띄움 */
-export default function FooterLoop({ to = "/about", name = "About", bare = false, soon = false }: { to?: string; name?: string; bare?: boolean; soon?: boolean }) {
+/* to: 다 차면 갈 페이지, name: 그 페이지 이름, bare: 바로 위에 같은 링크가 있을 때 글자를 빼고 게이지만, soon: 아직 없는 페이지라 이동하지 않고 준비 중 팝업을 띄움, label: "Next · 이름" 대신 쓸 글자(NEXT PROJECT) */
+export default function FooterLoop({ to = "/about", name = "About", bare = false, soon = false, label }: { to?: string; name?: string; bare?: boolean; soon?: boolean; label?: string }) {
   const router = useRouter();
   const line = useRef<SVGPathElement>(null);
   const veil = useRef<HTMLDivElement>(null);
@@ -146,9 +146,9 @@ export default function FooterLoop({ to = "/about", name = "About", bare = false
 
   return (
     <>
-      <Link className="loop" href={to} aria-label={`다음 페이지 ${name}`} aria-hidden={bare || undefined} tabIndex={bare ? -1 : undefined}>
+      <Link className="loop" href={to} aria-label={`다음 ${label ? "프로젝트" : "페이지"} ${name}`} aria-hidden={bare || undefined} tabIndex={bare ? -1 : undefined}>
         {gauge}
-        {!bare && <span className="loop-label">Next · {name}</span>}
+        {!bare && <span className="loop-label">{label ?? `Next · ${name}`}</span>}
       </Link>
       <div className="loop-veil" ref={veil} aria-hidden="true" />
     </>

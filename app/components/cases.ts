@@ -5,3 +5,14 @@ export const SKU_NAME = "SKOO";
 export const WAU_NAME = "WEAR R U";
 /* 분양 홈페이지(반월당역 반도유보라) 영문 이름: 12/21 사이트 브랜드명 UBORA를 그대로 씀 (A안 화면 가득 영상과 함께 반영) */
 export const BANDO_NAME = "UBORA";
+
+/* 상세가 있는 프로젝트, 최신순 (12/23). Work 목록(WorkIndex의 ITEMS)과 같은 순서로 두고, 새 프로젝트는 맨 위에 넣음.
+   맨 아래 NEXT PROJECT가 이 순서를 따름: Work → 첫 번째(최신), 상세 → 그다음, 마지막 → 다시 첫 번째 */
+export const PROJECTS = [
+  { id: "sku", to: "/work/sku", name: "스꾸" },
+  { id: "wau", to: "/work/wau", name: "웨어아유" },
+];
+export function nextProject(id?: string) {
+  const { to, name } = PROJECTS[(PROJECTS.findIndex((p) => p.id === id) + 1) % PROJECTS.length];
+  return { to, name, label: "Next Project" };
+}

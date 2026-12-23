@@ -3,7 +3,7 @@ import CopyMail from "./CopyMail";
 
 /*
   페이지 맨 아래 연락 부분 (12/23 A-1안, 시안 /lab/contact/a1). 다섯 페이지가 같이 씀. 상단 바 Contact가 여기로 내려옴.
-  children: Let's talk 아래 ∞ 게이지(FooterLoop). 상세 페이지는 게이지 없이 낮은 높이(detail)
+  children: Let's talk 아래 ∞ 게이지(FooterLoop). 상세 페이지는 낮은 높이(detail)
 */
 const MAIL = "rlaaldud7361@gmail.com";
 

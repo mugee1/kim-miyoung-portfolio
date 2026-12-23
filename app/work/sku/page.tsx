@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ReelVideo from "../../components/ReelVideo";
-import { SKU_NAME } from "../../components/cases";
+import { SKU_NAME, nextProject } from "../../components/cases";
 import ScrollVars from "../../components/ScrollVars";
+import FooterLoop from "../../components/FooterLoop";
 import ContactSection from "../../components/ContactSection";
 import TextDrift from "../../components/TextDrift";
 import "../detail.css";
@@ -305,7 +306,7 @@ export default function SkuCase() {
       </section>
       <nav className="dt-foot" aria-label="케이스 이동"><Link href="/work" lang="en">← Work</Link></nav>
     </article>
-    <ContactSection detail />
+    <ContactSection detail><FooterLoop {...nextProject("sku")} /></ContactSection>
     </>
   );
 }

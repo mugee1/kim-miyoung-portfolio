@@ -720,13 +720,14 @@ main { position: relative; z-index: 1; }
 .contact--loop .contact-sns { justify-self: center; }
 .cm { margin-top: 32px; }
 .cm-row { display: flex; align-items: center; justify-content: center; gap: 4px; padding-left: 48px; } /* 왼쪽 48px = 아이콘 칸 + 간격, 이메일이 제목과 같은 가운데에 오게 */
-.cm-copy { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink-2); cursor: pointer; }
-.cm-copy:hover { color: var(--ink); background: rgba(255, 255, 255, .1); }
+.cm-copy { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink-2); cursor: pointer; touch-action: manipulation; }
+@media (hover: hover) { .cm-copy:hover { color: var(--ink); background: rgba(255, 255, 255, .1); } } /* 터치 화면에서는 뺌: 첫 터치가 마우스 올리기로 처리되지 않게 */
+.cm-copy:active { color: var(--ink); background: rgba(255, 255, 255, .1); }
 .cm-copy:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .cm-copy svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .cm-toast { position: relative; display: block; height: 0; }
 .cm-toast b { position: absolute; z-index: 1; top: 8px; left: 50%; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; background: var(--ink); color: #000; font-family: var(--font-sans), sans-serif; font-size: 14px; font-weight: 600; line-height: 1.4; white-space: nowrap; text-shadow: none; }
 @media (max-width: 360px) { .cm-row { padding-left: 0; } }
-/* 상세 페이지 끝: ∞ 게이지가 없어 화면을 다 채우지 않음 */
+/* 상세 페이지 끝: 위에 ← Work가 보이게 화면을 다 채우지 않음 */
 .contact--loop.contact--detail { min-height: 0; padding-top: 0; }
 .contact--detail .contact-in { padding-top: 120px; padding-bottom: 120px; border-top: 1px solid var(--line); }
