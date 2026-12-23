@@ -56,3 +56,18 @@
   .wl-trust img { width: 70%; }
   .wl-trust li { grid-template-columns: 40px 1fr; }
 }
+
+/* 12/23 B안: 컴포넌트 판, 메인 홈 결정, 완성 화면 */
+.dt.sd .wc-gap { margin-top: 88px; }
+.wc-kit { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 16px; }
+.wc-kit figure > div { height: clamp(260px, 27vw, 380px); border-radius: 16px; background: #fff; display: grid; place-items: center; }
+.wc-kit img { width: min(78%, 375px); height: auto; }
+.wc-kit .is-chip img { width: auto; height: 46%; }
+.wc-kit figcaption { font-size: 16px; line-height: 1.4; padding-top: 16px; }
+.wc-kit figcaption p { color: var(--ink-2); margin-top: 4px; }
+.wc-home { margin-top: 64px; }
+.wd .wc-screens { margin-top: 0; }
+@media (max-width: 760px) {
+  .wc-kit { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .wc-kit figure > div { height: 72vw; }
+}

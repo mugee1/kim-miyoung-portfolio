@@ -12,28 +12,24 @@ import "../color.css";
 import { shape, WORD } from "./logoShapes";
 import "./wau.css";
 
-/* 웨어아유 상세: 스꾸(/work/sku)와 같은 틀 (12/22). 근거 = docs/케이스/02_웨어아유.md, 웨어아유 피그마 원본(인터뷰 · 1차 UT 기록 · 디자인 시스템 · 프로토타입) */
+/* 웨어아유 상세: 스꾸(/work/sku)와 같은 틀 (12/22). 근거 = docs/케이스/02_웨어아유.md, 웨어아유 피그마 원본(인터뷰 · 1차 UT 기록 · 디자인 시스템 · 프로토타입). 12/23 B안: 디자인 결정을 앞으로, 메인 홈 결정 · 컴포넌트 추가 */
 export const metadata: Metadata = {
   title: `${WAU_NAME} — 웨어아유 케이스`,
   description: "외출 전 코디 고민에, 나와 그 자리에 맞는 판단 기준을 더해 주는 AI 코디 진단 앱",
 };
 
+/* 맨 아래 버튼: 출시한 서비스가 없어 피그마 프로토타입으로 연결 (시작 화면 = 로그인). 프로토타입 페이지만 남긴 공개용 복제본이고, 원본 파일은 비공개로 둠 */
+const PROTO = "https://www.figma.com/proto/xdfYDCTRsEG1TcFfOQNePU/WEAR-R-U?page-id=1%3A3260&node-id=1-4553&starting-point-node-id=1%3A4553&scaling=scale-down&hide-ui=1";
 const IMG = "/img/wau/hi";
 type Shot = { k: string; t?: string; src: string; w: number; h: number; alt: string };
 const phone = (k: string, src: string, alt: string, t?: string): Shot => ({ k, t, src: `${src}.webp`, w: 1248, h: 2610, alt });
 
-const facts = [["Period", "2026.03.20 – 04.27"], ["Team", "5명"], ["Role", "비주얼 컨셉 리드\u00a0· 디자인 시스템 리드"], ["Tools", "Figma · GPT"], ["AI", "리서치와 캐릭터 이미지에만 사용"], ["Output", "Figma 프로토타입"]];
+const facts = [["Period", "2026.03.20 – 04.27"], ["Team", "5명"], ["Role", "비주얼 컨셉 리드\u00a0· 디자인 시스템 리드"], ["Tools", "Figma · GPT"], ["My Part", "메인 홈\u00a0· 코디 진단 결과 화면"], ["AI", "리서치와 캐릭터 이미지에만 사용"], ["Output", "Figma 프로토타입"]];
 
 const survey = [
   ["68", "%", "옷을 고를 때 가장 고민되는 순간은 “외출 전 입고 나갈 옷을 정할 때”예요"],
   ["52", "%", "가진 옷이 나에게 어울리는지 판단하기 어려워요 (복수 응답)"],
   ["30", "%", "상황에 맞는지 확신하기 어려워요 (복수 응답)"],
-];
-
-const found = [
-  ["기준이 없는 자리에서 고민이 커져요", "결혼식은 정장이라 고민이 없는데, 처음 보는 사람을 만나는 자리는 어렵다고 했어요."],
-  ["입어 보다 안 되면 새 옷을 찾아요", "머릿속으로 정해도 입어 보면 달라서, 여러 번 갈아입거나 원래 입던 조합으로 나갔어요."],
-  ["주변의 확인을 받고 결정해요", "가족이 괜찮다고 하면 그 말을 믿고 입었어요."],
 ];
 
 const brand = [
@@ -54,14 +50,6 @@ const logo = [
   { k: "앱 아이콘", t: "흰 바탕에 서비스의 파란색으로 올렸어요.", c: "is-blue", el: <span><svg viewBox="0 0 1000 1000" aria-hidden="true"><Mark /></svg></span> },
 ];
 
-const trust = [
-  ["무엇을 보고 판단했는지 먼저", "입력한 약속과 상대, 날씨를 결과 맨 위에 보여 줘요."],
-  ["항목마다 이유 한 문장", "날씨 · 상황 · 피부톤 · 체형으로 나눠, 왜 그렇게 판단했는지 말로 풀었어요."],
-  ["안경과 가운을 입은 코디닥터", "평소의 어니와 진단하는 어니를 구분해, 진단하는 순간임을 알려 줘요."],
-  ["상품 추천은 진단을 다 읽은 뒤에", "5명 중 3명이 진단을 광고로 읽어서, 추천을 하나로 줄이고 순서를 바꿨어요."],
-  ["사람들의 의견으로 한 번 더", "AI의 답만으로 확신이 서지 않으면 투표로 물어볼 수 있어요."],
-];
-
 const colors: Swatch[] = [
   { name: "Blue 900", hex: "#001A94", use: "가장 진한 파랑", note: "메인 색 10단계 중 가장 어두운 색이에요." },
   { name: "Blue 500", hex: "#3A5DFF", use: "메인 · 어울려요", note: "주 버튼과 선택한 칩, ‘어울려요’ 판정에 써요." },
@@ -71,14 +59,21 @@ const colors: Swatch[] = [
   { name: "Gray 900", hex: "#232323", use: "기본 글자", note: "회색도 10단계로 나눠 글자와 선의 순서를 정했어요." },
 ];
 
-const scale = [["Headline", "24 · 22 · 20"], ["Body", "18 · 16 · 14"], ["Caption", "13 · 12 · 11 · 10"]];
-
-const flow = [
-  ["Profile", "나를 알려 주기", "키와 체형, 피부톤을 입력해요. 사진을 올려 진단받거나 직접 고를 수 있어요."],
-  ["Ask", "약속 알려 주기", "코디 사진을 올리고 날짜, 약속의 종류, 상대와 얼마나 가까운지 골라요."],
-  ["Diagnose", "진단 받기", "코디닥터 어니가 날씨 · 상황 · 피부톤 · 체형 네 가지로 나눠 이유와 함께 알려 줘요."],
-  ["Vote", "사람에게 묻기", "그래도 확신이 서지 않으면 다른 사람들에게 투표로 물어봐요."],
+const kit = [
+  { k: "버튼", t: "기본, 눌렀을 때, 쓸 수 없을 때를 색으로 구분했어요.", src: "btn", w: 1029, h: 600 },
+  { k: "판정 칩", t: "판정마다 색과 아이콘을 다르게 두었어요.", src: "chip", w: 280, h: 416 },
+  { k: "하단 탭", t: "지금 있는 곳만 검은색으로 채웠어요.", src: "nav", w: 1125, h: 204 },
+  { k: "항목별 진단", t: "칩, 이유 한 문장, 어니의 팁을 한 묶음으로 만들었어요.", src: "acc", w: 1125, h: 897 },
 ];
+
+const home = [
+  ["진단은 가장 크게", "처음 온 사람도 헤매지 않게, 진단을 맨 위에 가장 크게 두었어요."],
+  ["내 상담 결과 먼저", "결과가 궁금해 다시 들어오도록, 마감과 참여 인원을 먼저 보여 줘요."],
+  ["상담은 작게", "진단 없이도 물을 수 있게 열어 두되, 진단보다 눈에 덜 띄게 했어요."],
+  ["다른 고민에 참여", "의견을 주는 사람이 있어야 상담이 돌아가서, 홈에서 바로 참여하게 했어요."],
+];
+
+const scale = [["Headline", "24 · 22 · 20"], ["Body", "18 · 16 · 14"], ["Caption", "13 · 12 · 11 · 10"]];
 
 const screens: Shot[] = [
   phone("홈", "phone-home", "코디 진단 카드가 맨 위에 있는 홈 화면"),
@@ -97,7 +92,8 @@ const decisions: { h: string; rows: [string, string][]; layout: string; shots: S
     rows: [
       ["고민", "진단 요약 바로 아래에 상품 추천이 있었어요. 5명 중 3명이 진단을 광고로 읽었고, “결국 상술이구나”라는 말도 나왔어요."],
       ["결정", "판단 근거를 먼저 보여 주고, 상품 추천은 진단을 다 읽은 뒤에 두기"],
-      ["이유", "상품 추천은 진단 비용을 메우는 수익이라 뺄 수 없었어요. 그래서 두 곳에 있던 추천을 하나로 줄이고 순서를 바꿨어요."],
+      ["버린 안", "상품 추천 없애기. 광고 같은 느낌은 바로 사라지지만, 진단 비용을 메울 수익도 사라져요."],
+      ["이유", "추천은 남기되 두 곳에 있던 것을 하나로 줄이고, 진단을 다 읽은 뒤에 만나게 했어요."],
     ],
     layout: "pair",
     shots: [
@@ -110,6 +106,7 @@ const decisions: { h: string; rows: [string, string][]; layout: string; shots: S
     rows: [
       ["고민", "진단 결과에서 바로 물어볼 수 있을 줄 알고 찾다가, 길이 없어 여러 화면을 헤맸어요. 5명 중 2명은 투표 글을 올리지 못했어요."],
       ["결정", "진단이 끝나는 자리에 “다른 사람의 의견도 들어볼까요?” 배너 두기"],
+      ["버린 안", "화면 아래에 고정한 ‘투표 올리기’ 버튼. 가장 눈에 띄지만, 투표를 꼭 거쳐야 하는 단계처럼 보여요."],
       ["이유", "묻기 싫거나 비방이 걱정되는 사람에게 늘 떠 있는 버튼은 부담이 될 수 있어요. 확신이 서지 않을 때만 고르게 했어요."],
     ],
     layout: "pair",
@@ -198,18 +195,8 @@ export default function WauCase() {
       </section>
 
       <section className="sd-sec">
-        <Head en="Background" ko="2026년 4월, 팀이 81명에게 설문하고 그중 9명을 인터뷰했어요. 사람들은 옷을 사는 일보다, 오늘 코디가 맞는지 판단하는 일을 더 어려워했어요." />
+        <Head en="Problem" ko="2026년 4월, 팀이 81명에게 설문하고 그중 9명을 인터뷰했어요. 기준이 없는 자리일수록 고민이 커졌고, 여러 번 갈아입거나 주변의 확인을 받고서야 결정했어요." />
         <dl className="sd-big">{survey.map(([n, u, t]) => <div key={t}><dt>{t}</dt><dd>{n}<small>{u}</small></dd></div>)}</dl>
-      </section>
-
-      <section className="sd-sec">
-        <Head en="What We Heard" ko="인터뷰에서 반복해서 나온 행동 세 가지예요. 이 행동마다 하나씩 답하는 기능을 만들었어요. AI 코디 진단, 보완 상품 추천, 사람들의 투표예요." />
-        <ol className="sd-rows is-steps">{found.map(([h, t], i) => <li key={h}><i>0{i + 1}</i><strong>{h}</strong><p>{t}</p></li>)}</ol>
-      </section>
-
-      <section className="sd-scene wd-blue">
-        <Head en="AI First, People When Unsure" ko="AI가 바로 진단하고, 확신이 서지 않을 때만 사람에게 물어요." />
-        <div className="sd-themes">{[screens[0], screens[4], phone("코디상담", "phone-vote", "다른 사람의 코디에 투표하는 화면")].map((s) => <Phone key={s.k} s={s} sizes="(max-width: 760px) 30vw, 300px" />)}</div>
       </section>
 
       <section className="sd-sec">
@@ -221,7 +208,7 @@ export default function WauCase() {
         <Head en="Logo" ko="‘옷’ 글자를 사람 모양으로 바꿔, 옷을 입고 약속 장소로 나가는 모습을 그렸어요. 비주얼 컨셉 리드로서 심볼을 직접 만들었어요." />
         <div className="wl-panels">{logo.map((l) => <figure key={l.k}><div className={l.c}>{l.el}</div><figcaption><b>{l.k}</b><p>{l.t}</p></figcaption></figure>)}</div>
         <div className="wl-wide"><svg viewBox={WORD.box} role="img" aria-label="웨어아유 한글 로고"><path d={WORD.d} /></svg></div>
-        <p className="wl-cap">한글 로고에도 신나서 뛰어가는 느낌을 담았어요.</p>
+        <p className="wl-cap">한글 로고의 ‘어’와 ‘아’도 뛰어가는 모습처럼 기울였어요.</p>
       </section>
 
       <section className="sd-sec">
@@ -234,12 +221,8 @@ export default function WauCase() {
         <h3 lang="en">Color</h3>
         <p className="sd-lead">파랑과 회색을 10단계씩 만들고, 진단 결과에는 판정 색 세 가지를 썼어요. 색을 눌러 보세요.</p>
         <ColorBand items={colors} main={1} />
-      </section>
-
-      <section className="sd-sec">
-        <Head en="User Flow" ko="나를 한 번 알려 주면, 그다음부터는 약속만 알려 주고 바로 진단받을 수 있어요." />
-        <ol className="sd-rows">{flow.map(([en, ko, t], i) => <li key={en}><i>0{i + 1}</i><b lang="en">{en}</b><div><strong>{ko}</strong><p>{t}</p></div></li>)}</ol>
-        <div className="sd-screens">{screens.map((s) => <Phone key={s.k} s={s} sizes="(max-width: 760px) 45vw, 220px" />)}</div>
+        <h3 lang="en" className="wc-gap">Component</h3>
+        <div className="wc-kit">{kit.map((c) => <figure key={c.k}><div className={`is-${c.src}`}><Image quality={90} src={`${IMG}/kit/${c.src}.webp`} alt={`${c.k} 컴포넌트`} width={c.w} height={c.h} sizes="(max-width: 760px) 80vw, 420px" /></div><figcaption><b>{c.k}</b><p>{c.t}</p></figcaption></figure>)}</div>
       </section>
 
       <section className="sd-sec">
@@ -247,20 +230,25 @@ export default function WauCase() {
         <dl className="sd-big">{ut.map(([n, u, t]) => <div key={t}><dt>{t}</dt><dd>{n}<small>{u}</small></dd></div>)}</dl>
       </section>
 
-      <section className="sd-sec">
-        <Head en="Building Trust in AI" ko="AI가 “어울려요”라고만 하면 믿기 어려워요. 결과를 믿고 따를 수 있도록 다섯 가지를 정했어요." />
-        <div className="wl-trust">
-          <Image quality={90} src={`${IMG}/phone-result.webp`} alt="약속 정보와 날씨가 맨 위에 보이는 코디 진단 결과 화면" width={1248} height={2610} sizes="(max-width: 760px) 70vw, 400px" />
-          <ol>{trust.map(([h, d], i) => <li key={h}><i>0{i + 1}</i><div><strong>{h}</strong><p>{d}</p></div></li>)}</ol>
+      <section className="sd-sec sd-last"><Head en="Design Decisions" ko="홈의 순서부터 진단을 전하는 말투까지, 무엇을 고민해서 왜 그렇게 정했는지 여섯 가지로 정리했어요." /></section>
+      <section className="dt-dec">
+        <div className="dt-text">
+          <div className="sd-dec"><i>01</i><h2>{"처음 온 사람은 진단부터,\n다시 온 사람은 내 상담부터"}</h2></div>
+          <dl>
+            <div><dt>고민</dt><dd>1차 테스트에서 홈이 광고 같다는 의견이 나왔어요. 처음 온 사람과 다시 온 사람이 먼저 봐야 할 것도 달랐어요.</dd></div>
+            <div className="is-key"><dt>결정</dt><dd>핵심인 진단을 가장 크게, 그다음에 내 상담을 두기</dd></div>
+            <div><dt>이유</dt><dd>홈에 들어오자마자 무엇을 하는 앱인지 보이고, 상담을 올린 사람은 결과를 보러 바로 돌아올 수 있어요.</dd></div>
+          </dl>
         </div>
-        <p className="sd-note">2차 테스트를 하지 못해, 진단을 전보다 더 믿게 됐는지는 아직 확인하지 못했어요.</p>
+        <div className="wl-trust wc-home">
+          <Image quality={90} src={`${IMG}/phone-home.webp`} alt="진단 카드가 가장 크고, 그 아래에 내 상담과 다른 사람의 고민글이 이어지는 홈 화면" width={1248} height={2610} sizes="(max-width: 760px) 70vw, 400px" />
+          <ol>{home.map(([h, t], i) => <li key={h}><i>{"①②③④"[i]}</i><div><strong>{h}</strong><p>{t}</p></div></li>)}</ol>
+        </div>
       </section>
-
-      <section className="sd-sec sd-last"><Head en="Design Decisions" ko="앞의 세 가지는 테스트에서 본 것을 고친 결정이고, 뒤의 두 가지는 진단을 믿게 하려고 정한 표현이에요." /></section>
       {decisions.map((d, i) => (
         <section key={d.h} className="dt-dec">
           <div className="dt-text">
-            <div className="sd-dec"><i>0{i + 1}</i><h2>{d.h}</h2></div>
+            <div className="sd-dec"><i>0{i + 2}</i><h2>{d.h}</h2></div>
             <dl>{d.rows.map(([k, v]) => <div key={k} className={k === "결정" ? "is-key" : undefined}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
           </div>
           <div className={`dt-shots is-${d.layout}`}>
@@ -271,11 +259,22 @@ export default function WauCase() {
         </section>
       ))}
 
+      <section className="sd-sec"><p className="sd-note">2차 테스트를 하지 못해, 진단을 전보다 더 믿게 됐는지는 아직 확인하지 못했어요.</p></section>
+
+      <section className="sd-scene wd-blue">
+        <Head en="Final Screens" ko="나를 한 번 알려 주면, 그다음부터는 약속만 알려 주고 바로 진단받을 수 있어요. 확신이 서지 않으면 사람에게 물어요." />
+        <div className="sd-screens wc-screens">{screens.map((s) => <Phone key={s.k} s={s} sizes="(max-width: 760px) 45vw, 220px" />)}</div>
+      </section>
+
       <section className="dt-dec">
         <Head en="What I Learned" />
         <ul>{learned.map(([a, b]) => <li key={a}><b>{a}</b><span>{b}</span></li>)}</ul>
+        <p className="dt-links">
+          <a className="btn" href={PROTO} target="_blank" rel="noreferrer">피그마 프로토타입 보기 <i aria-hidden="true">↗</i></a>
+        </p>
       </section>
       <nav className="dt-foot" aria-label="케이스 이동"><Link href="/work" lang="en">← Work</Link></nav>
+
     </article>
   );
 }
