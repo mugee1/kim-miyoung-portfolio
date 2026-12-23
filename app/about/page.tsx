@@ -1,4 +1,5 @@
 import FooterLoop from "../components/FooterLoop";
+import ContactSection from "../components/ContactSection";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -156,20 +157,7 @@ export default function About() {
       </AboutMotion>
 
       {/* 12/23 푸터는 첫 화면 · Work와 같은 Let's talk. 다 차면 Work로 */}
-      <section id="contact" className="contact contact--loop" aria-labelledby="contact-title">
-        <div className="wrap contact-in">
-          <h2 id="contact-title" className="contact-title">Let&apos;s talk.</h2>
-          <FooterLoop to="/work" name="Work" />
-        </div>
-        <div className="wrap contact-bar">
-          <div className="contact-sns">
-            <a href="https://www.instagram.com/ddutta.saidso/" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a href="https://www.threads.com/@ddutta.saidso" target="_blank" rel="noopener noreferrer">Threads</a>
-          </div>
-          <a className="mail" href="mailto:rlaaldud7361@gmail.com">rlaaldud7361@gmail.com</a>
-          <div aria-hidden="true" />
-        </div>
-      </section>
+      <ContactSection><FooterLoop to="/work" name="Work" /></ContactSection>
     </>
   );
 }

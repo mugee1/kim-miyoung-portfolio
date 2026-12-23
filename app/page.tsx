@@ -3,6 +3,7 @@ import HeroFlow from "./components/HeroFlow";
 import CaseScroll from "./components/CaseScroll";
 import ReelVideo from "./components/ReelVideo";
 import FooterLoop from "./components/FooterLoop";
+import ContactSection from "./components/ContactSection";
 import DotBridge from "./components/DotBridge";
 import SoonButton from "./components/SoonButton";
 import { SKU_NAME, WAU_NAME, BANDO_NAME } from "./components/cases";
@@ -66,21 +67,7 @@ export default function Home() {
       </div>
 
       {/* 5. 연락 = 푸터 (12/21 B안): 분양 목업 뒤 검은 여백 → Let's talk → 끝에서 더 내리면 ∞ 게이지가 차고 About으로. 멈추면 0으로 */}
-      <section id="contact" className="contact contact--loop" aria-labelledby="contact-title">
-        <div className="wrap contact-in">
-          <h2 id="contact-title" className="contact-title">Let&apos;s talk.</h2>
-          <FooterLoop />
-        </div>
-        {/* 12/21 아래 줄: 왼쪽 SNS(뚜따 계정 ddutta.saidso) · 가운데 이메일 */}
-        <div className="wrap contact-bar">
-          <div className="contact-sns">
-            <a href="https://www.instagram.com/ddutta.saidso/" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a href="https://www.threads.com/@ddutta.saidso" target="_blank" rel="noopener noreferrer">Threads</a>
-          </div>
-          <a className="mail" href="mailto:rlaaldud7361@gmail.com">rlaaldud7361@gmail.com</a>
-          <div aria-hidden="true" />
-        </div>
-      </section>
+      <ContactSection><FooterLoop /></ContactSection>
 
       {/* 12/22 프로젝트 → 푸터: 분양 영상이 점으로 흩어졌다가 ∞로 모임 (B안). 섹션 밖에 둬야 영상 위에도 점이 보임 */}
       <DotBridge />

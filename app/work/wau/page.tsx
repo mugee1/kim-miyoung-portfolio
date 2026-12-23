@@ -4,6 +4,7 @@ import Link from "next/link";
 import ReelVideo from "../../components/ReelVideo";
 import { WAU_NAME } from "../../components/cases";
 import ScrollVars from "../../components/ScrollVars";
+import ContactSection from "../../components/ContactSection";
 import TextDrift from "../../components/TextDrift";
 import ColorBand, { type Swatch } from "../../components/ColorBand";
 import "../detail.css";
@@ -167,6 +168,7 @@ const Phone = ({ s, sizes }: { s: Shot; sizes: string }) => <figure><Image quali
 
 export default function WauCase() {
   return (
+    <>
     <article className="dt sd wd">
       <ScrollVars />
       <TextDrift />
@@ -276,5 +278,7 @@ export default function WauCase() {
       <nav className="dt-foot" aria-label="케이스 이동"><Link href="/work" lang="en">← Work</Link></nav>
 
     </article>
+    <ContactSection detail />
+    </>
   );
 }

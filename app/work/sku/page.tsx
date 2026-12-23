@@ -4,6 +4,7 @@ import Link from "next/link";
 import ReelVideo from "../../components/ReelVideo";
 import { SKU_NAME } from "../../components/cases";
 import ScrollVars from "../../components/ScrollVars";
+import ContactSection from "../../components/ContactSection";
 import TextDrift from "../../components/TextDrift";
 import "../detail.css";
 import "../case.css";
@@ -192,6 +193,7 @@ const Phone = ({ s, sizes }: { s: Shot; sizes: string }) => <figure><Image quali
 
 export default function SkuCase() {
   return (
+    <>
     <article className="dt sd">
       <ScrollVars />
       <TextDrift />
@@ -303,5 +305,7 @@ export default function SkuCase() {
       </section>
       <nav className="dt-foot" aria-label="케이스 이동"><Link href="/work" lang="en">← Work</Link></nav>
     </article>
+    <ContactSection detail />
+    </>
   );
 }

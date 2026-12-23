@@ -482,7 +482,7 @@ main { position: relative; z-index: 1; }
 /* 12/22 프로젝트 → 푸터 점 ∞ (components/DotBridge.tsx): 화면 전체에 겹치는 캔버스, 누를 수 없음 */
 .dot-bridge { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 4; pointer-events: none; opacity: 0; }
 .contact--loop.is-gathering { z-index: 5; background: transparent; }
-.contact--loop.is-gathering :is(.contact-title, .loop-label, .loop-pct) { text-shadow: 0 0 6px var(--bg), 0 2px 18px var(--bg), 0 0 40px var(--bg); }
+.contact--loop.is-gathering :is(.contact-title, .cm, .loop-label, .loop-pct) { text-shadow: 0 0 6px var(--bg), 0 2px 18px var(--bg), 0 0 40px var(--bg); }
 .loop-base { transition: opacity .2s linear; }
 /* 12/22 ∞ 위 작은 게이지 퍼센트 (숫자 폭이 흔들리지 않게 고정폭 숫자) */
 .loop-pct { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 4ch; text-align: center; }
@@ -714,3 +714,19 @@ main { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .wk-media img, .wk-media video, .wk-one, .wk-peek { transition: none; } }
 /* 12/22 스꾸 세로 영상은 모든 장면 맨 위에 잘린 제목 줄 · 알림 알약, 몇 장면 맨 아래에 회색 바가 있어서 카드에서 위 약 12% · 아래 약 6%를 가림 */
 .wk-media--crop-top img, .wk-media--crop-top video { top: -15%; height: 123%; }
+
+/* 12/23 연락 부분 A-1안 (components/ContactSection.tsx · CopyMail.tsx): 제목 → 이메일 + 복사 아이콘 → ∞ 게이지, 아래 줄은 SNS만 가운데 */
+.contact--loop .contact-bar { grid-template-columns: 1fr; justify-items: center; }
+.contact--loop .contact-sns { justify-self: center; }
+.cm { margin-top: 32px; }
+.cm-row { display: flex; align-items: center; justify-content: center; gap: 4px; padding-left: 48px; } /* 왼쪽 48px = 아이콘 칸 + 간격, 이메일이 제목과 같은 가운데에 오게 */
+.cm-copy { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink-2); cursor: pointer; }
+.cm-copy:hover { color: var(--ink); background: rgba(255, 255, 255, .1); }
+.cm-copy:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.cm-copy svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cm-toast { position: relative; display: block; height: 0; }
+.cm-toast b { position: absolute; z-index: 1; top: 8px; left: 50%; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; background: var(--ink); color: #000; font-family: var(--font-sans), sans-serif; font-size: 14px; font-weight: 600; line-height: 1.4; white-space: nowrap; text-shadow: none; }
+@media (max-width: 360px) { .cm-row { padding-left: 0; } }
+/* 상세 페이지 끝: ∞ 게이지가 없어 화면을 다 채우지 않음 */
+.contact--loop.contact--detail { min-height: 0; padding-top: 0; }
+.contact--detail .contact-in { padding-top: 120px; padding-bottom: 120px; border-top: 1px solid var(--line); }
