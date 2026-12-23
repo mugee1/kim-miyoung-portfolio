@@ -3,7 +3,6 @@ import ContactSection from "../components/ContactSection";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { BANDO_NAME, SKU_NAME, WAU_NAME } from "../components/cases";
 import AboutMotion from "./AboutMotion";
 import ribbon from "./ribbon.webp";
 
@@ -61,19 +60,19 @@ const education: Entry[] = [
 
 const decisions = [
   {
-    project: BANDO_NAME, image: "/img/about/decide-01-shared-standard-v3.webp", href: "/#ubora",
-    title: "기준을 먼저 공유합니다",
-    body: "분양 사이트의 메인 시안을 맡으며 디자인 가이드를 만들었습니다. 팀원이 만든 서브 페이지와 개발 화면도 같은 기준으로 검토했습니다.",
+    label: "Set the standard", image: "/img/about/decide-01-shared-standard-v3.webp", href: "/#ubora",
+    title: "함께 볼 기준부터 만듭니다",
+    body: "분양 사이트는 메인 시안이 정해지면 여러 사람이 서브 페이지를 나눠 만듭니다. 화면마다 달라지지 않도록 디자인 가이드를 만들고, 팀원의 작업과 개발된 화면을 같은 기준으로 확인했습니다.",
   },
   {
-    project: WAU_NAME, image: "/img/about/decide-02-user-reactions-v3.webp", href: "/work/wau",
-    title: "숫자와 반응을 함께 봅니다",
-    body: "테스트에 참여한 5명 모두 코디 진단을 마쳤지만, 3명은 상품 추천을 광고로 여겼습니다. 팀과 함께 진단 근거를 먼저 보여 주도록 순서를 바꿨습니다.",
+    label: "Find the reason", image: "/img/about/decide-02-user-reactions-v3.webp", href: "/work/wau",
+    title: "없애기 전에 이유를 찾습니다",
+    body: "웨어아유 테스트에서 5명 중 3명이 상품 추천을 광고로 여겼습니다. 추천을 없애는 대신, 진단 근거보다 먼저 나온 것이 문제라고 보고 팀과 함께 순서를 뒤로 옮겼습니다.",
   },
   {
-    project: SKU_NAME, image: "/img/about/decide-03-device-test-v4.webp", href: "/work/sku",
-    title: "실제 기기에서 확인합니다",
-    body: "자동 검사를 통과했지만, 아이폰에서 키보드를 열자 스노우볼이 작아졌습니다. 크기를 유지한 채 화면 전체를 올리는 방식을 제안했습니다.",
+    label: "Test it for real", image: "/img/about/decide-03-device-test-v4.webp", href: "/work/sku",
+    title: "검사를 통과해도 직접 열어 봅니다",
+    body: "스꾸는 자동 검사를 통과했지만, 아이폰에서 로그인 칸을 누르자 키보드 때문에 스노우볼이 작아졌습니다. 스노우볼 크기는 그대로 두고 화면 전체를 위로 올리자고 제안했습니다.",
   },
 ];
 
@@ -142,9 +141,9 @@ export default function About() {
 
         <section className="ab-decisions" aria-labelledby="decisions">
           <h2 className="ab-heading" id="decisions" lang="en">How I decide</h2>
-          {decisions.map(({ project, image, href, title, body }, i) => (
-            <Link key={project} className="ab-case" href={href}>
-              <div className="ab-index"><span aria-hidden="true">0{i + 1}</span>{project}</div>
+          {decisions.map(({ label, image, href, title, body }, i) => (
+            <Link key={label} className="ab-case" href={href}>
+              <div className="ab-index" lang="en"><span aria-hidden="true">0{i + 1}</span>{label}</div>
               <div>
                 <h3>{title}</h3>
                 <p>{body}</p>
