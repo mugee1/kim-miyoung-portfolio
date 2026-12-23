@@ -16,9 +16,11 @@ const pretendard = localFont({
 const display = Unbounded({ subsets: ["latin"], weight: ["200", "300", "400"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://kim-miyoung-portfolio.vercel.app"),
   title: { default: "Kim Miyoung — I design from your side.", template: "%s — Kim Miyoung" },
   description: "Product Designer 김미영의 포트폴리오. 스노우볼 롤링페이퍼 스꾸, AI 코디 진단 앱 웨어아유.",
   openGraph: { title: "Kim Miyoung — I design from your side.", description: "Product Designer 김미영의 포트폴리오", type: "website", locale: "ko_KR" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
