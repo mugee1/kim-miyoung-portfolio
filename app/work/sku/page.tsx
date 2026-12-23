@@ -10,7 +10,7 @@ import "../case.css";
 import "../color.css";
 import ThemeBand from "./ThemeBand";
 
-/* 스꾸 상세 (12/22 자세한 구성으로 바꿈, 회의록 21회차). 움직임은 첫 영상이 줄어드는 것과 글자 반응(TextDrift) 둘. 근거 = 2차 폴더 PRD · DESIGN · FEEDBACK · 위임 로그 */
+/* 스꾸 상세 (12/22 자세한 구성으로 바꿈, 회의록 21회차). 움직임은 첫 영상이 줄어드는 것과 글자 반응(TextDrift) 둘. 근거 = 2차 폴더 PRD · DESIGN · FEEDBACK · 위임 로그. 12/23 웨어아유 흐름에 맞춤: 완성 화면을 결정 뒤로, 버린 안 추가 */
 export const metadata: Metadata = {
   title: `${SKU_NAME} — 스꾸 케이스`,
   description: "생일·연말에 친구들이 남긴 메시지를 3D 스노우볼 속 장식으로 모아 주는 웹 서비스",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const IMG = "/img/sku";
 type Shot = { k: string; t?: string; src: string; w: number; h: number; alt: string };
 
-const facts = [["Period", "2026.11.25 – 12.01"], ["Team", "3명"], ["Role", "UX/UI 화면 구현\u00a0· UX 라이팅\u00a0· DESIGN.md로 일관성 관리"], ["Tools", "Figma · Claude Code · Next.js"], ["Launch", "웹 · 앱인토스(토스 미니앱)"]];
+const facts = [["Period", "2026.11.25 – 12.01"], ["Team", "3명"], ["Role", "UX/UI 화면 구현\u00a0· UX 라이팅\u00a0· DESIGN.md로 일관성 관리"], ["Tools", "Figma · Claude Code · Next.js"], ["My Part", "만들기 · 장식 달기 · 메시지 읽기 · 로그인 · 404 화면"], ["Launch", "웹 · 앱인토스(토스 미니앱)"]];
 
 const survey = [
   ["8", "/ 15명", "받은 축하 메시지를 다시 찾아본 적이 없어요"],
@@ -63,7 +63,7 @@ const screens: Shot[] = [
 ];
 
 /* 결정마다 고민 → 결정 → 이유 순서. 화면은 차이가 가장 잘 보이는 두 장만 */
-const decisions: { h: string; rows: [string, string][]; layout: string; shots: Shot[] }[] = [
+const decisions: { h: string; rows: [string, string][]; layout: string; shots: Shot[]; points?: [string, string][] }[] = [
   {
     h: "명판이 곧 이름 입력칸",
     rows: [
@@ -71,9 +71,10 @@ const decisions: { h: string; rows: [string, string][]; layout: string; shots: S
       ["결정", "명판에 바로 적고, 버튼은 아래 도크에 모으기"],
       ["이유", "누구의 스노우볼인지 바로 보이고, 버튼이 스노우볼을 가리지 않아요. 팀 의견을 듣고 시안 A의 도크와 시안 B의 명판을 모아 시안 C를 제안했고, 이 안이 최종 화면이 됐어요."],
     ],
-    layout: "wide",
+    layout: "trio",
     shots: [
       { k: "시안 A", t: "이름을 아래쪽 카드에 적어요.", src: "hi/figma-A.webp", w: 2880, h: 2048, alt: "아래쪽 카드에 이름을 적는 시안 A" },
+      { k: "시안 B", t: "이름을 받침대 명판에 적어요.", src: "hi/figma-B.webp", w: 1440, h: 1024, alt: "받침대 명판에 이름을 적는 시안 B" },
       { k: "완성", t: "이름을 명판에 바로 적어요.", src: "hi/phone-plate.webp", w: 1248, h: 2610, alt: "명판이 이름 입력칸인 완성 화면" },
     ],
   },
@@ -93,21 +94,25 @@ const decisions: { h: string; rows: [string, string][]; layout: string; shots: S
   {
     h: "고를 것은 항상 보이게",
     rows: [
-      ["고민", "휴대폰에서는 꾸밀 곳을 눌러야 선택지가 올라왔어요. 직접 써 보니 정렬이 맞지 않고 선택지가 눈에 띄지 않았어요."],
+      ["고민", "휴대폰의 좁은 화면에서 꾸밀 곳과 선택지를 어떻게 함께 보여 줄까?"],
       ["결정", "도크를 두 개로 나눠 누르지 않아도 선택지가 보이게 하기"],
+      ["버린 안", "꾸밀 곳을 누르면 선택지가 아래에서 올라오는 방식. 직접 써 보니 정렬이 맞지 않고 선택지가 눈에 띄지 않았어요."],
       ["남긴 규칙", "디자인 규칙 문서의 원칙 4 “고를 것은 항상 보이게”가 됐어요."],
     ],
-    layout: "wide",
-    shots: [
-      { k: "시안 C", t: "하단 도크 하나로 꾸며요.", src: "hi/figma-C.webp", w: 2880, h: 2048, alt: "하단 도크가 있는 시안 C" },
-      { k: "완성", t: "도크 두 개에 꾸밀 곳과 색이 함께 보여요.", src: "hi/phone-decorate.webp", w: 1248, h: 2610, alt: "도크 두 개가 항상 보이는 휴대폰 화면" },
+    layout: "points",
+    shots: [{ k: "완성", src: "hi/phone-decorate.webp", w: 1248, h: 2610, alt: "도크 두 개가 항상 보이는 휴대폰 꾸미기 화면" }],
+    points: [
+      ["위 도크는 꾸밀 곳", "트리, 소품, 받침대, 눈 색깔 중에서 골라요."],
+      ["아래 도크는 선택지", "고른 곳의 색과 모양이 바로 보여요."],
+      ["두 도크는 같은 너비", "양 끝을 맞춰 한 묶음으로 보이게 했어요."],
     ],
   },
   {
-    h: "검사는 통과했는데\n내 휴대폰에서는 깨졌어요",
+    h: "스노우볼은\n작아지지 않게",
     rows: [
-      ["고민", "아이폰에서 키보드가 올라오면 스노우볼이 작아졌어요. 첫 수정은 AI의 숫자 검사를 통과했지만, 아이폰에서 보니 입력 카드가 스노우볼을 가리고 제목도 사라졌어요."],
+      ["고민", "아이폰에서 로그인 칸을 누르면 키보드가 올라오면서 스노우볼이 작아졌어요."],
       ["결정", "스노우볼을 줄이지 않고 화면 전체를 올리기"],
+      ["버린 안", "입력 카드만 올리기. AI의 숫자 검사는 통과했지만, 아이폰에서 보니 카드가 스노우볼을 가리고 제목도 사라졌어요."],
       ["남긴 규칙", "디자인 규칙 문서에 “스노우볼 크기 유지”를 추가했어요."],
     ],
     layout: "half",
@@ -134,7 +139,8 @@ const decisions: { h: string; rows: [string, string][]; layout: string; shots: S
     rows: [
       ["고민", "앱인토스로 들어온 사람은 생일과 새해 테마가 있는지 알기 어려웠어요. 그렇다고 버튼을 늘리면 휴대폰 화면이 복잡해졌어요."],
       ["결정", "버튼 하나에 테마 이름을 붙이고, 안내를 잠깐 띄우기"],
-      ["이유", "다섯 가지 안을 직접 눌러 보며 비교했어요. 항상 보이는 탭이 가장 직관적이었지만, 휴대폰에서는 버튼이 너무 많아 보였어요."],
+      ["버린 안", "항상 보이는 탭. 다섯 가지 안 중 가장 직관적이었지만, 휴대폰에서는 버튼이 너무 많아 보였어요."],
+      ["이유", "버튼을 늘리지 않아도, 지금 테마의 이름과 다른 테마가 있다는 것이 보여요."],
     ],
     layout: "pair is-top",
     shots: [
@@ -157,9 +163,7 @@ const decisions: { h: string; rows: [string, string][]; layout: string; shots: S
 const steps = [
   ["11.25", "디자인 규칙 · 시안 · 첫 구현", "질문 10개에 답하며 규칙을 정하고, 시안 A · B · C를 비교해 C로 화면을 만들었어요."],
   ["11.26", "1차 피드백 반영", "맡은 15건 중 13건을 고치고, 2건은 이유를 적고 그대로 뒀어요."],
-  ["11.27 – 28", "메시지 쓰기 · 생일 스노우볼", "메시지 카드를 다듬고, 생일 모델을 고쳐 웹에 연결했어요."],
-  ["11.29", "세 테마 휴대폰 확인", "생일을 밝은 화면으로 바꾸고, 가득 찬 화면과 테마 버튼을 고쳤어요."],
-  ["11.30 – 12.01", "마지막 점검 · 제출", "로그인 화면의 키보드 문제를 고치고, 크기 유지 규칙을 문서에 남겼어요."],
+  ["11.27 – 12.01", "휴대폰에서 보며 다듬기", "세 테마를 휴대폰에서 확인하고, 생일 화면과 테마 버튼, 로그인 화면을 고쳤어요."],
   ["출시", "웹 · 앱인토스", "웹에 먼저 배포하고 토스 미니앱으로도 출시했어요. 앱인토스 심사에서 겹친 뒤로 가기 버튼과 자체 로그인 때문에 두 번 반려됐고, 팀이 토스 앱의 기준에 맞게 고쳤어요."],
 ];
 
@@ -241,12 +245,6 @@ export default function SkuCase() {
         <div className="sd-kit">{kit.map(([n, src, t, w, h]) => <figure key={n}><Image quality={90} src={`${IMG}/${src}`} alt={t} width={w} height={h} sizes="(max-width: 760px) 92vw, 33vw" /><figcaption><b lang="en">{n}</b><span>{t}</span></figcaption></figure>)}</div>
       </section>
 
-      <section className="sd-sec">
-        <Head en="User Flow" ko="사용자는 둘이에요. 스노우볼을 만든 주인과 장식을 다는 친구. 친구가 링크만 받고 바로 달 수 있도록 가입을 뺐어요." />
-        <ol className="sd-rows">{flow.map(([en, ko, t], i) => <li key={en}><i>0{i + 1}</i><b lang="en">{en}</b><div><strong>{ko}</strong><p>{t}</p></div></li>)}</ol>
-        <div className="sd-screens">{screens.map((s) => <Phone key={s.k} s={s} sizes="(max-width: 760px) 45vw, 220px" />)}</div>
-      </section>
-
       <section className="sd-sec sd-last"><Head en="Design Decisions" ko="나란히 놓고 비교하고, 직접 써 보며 정한 일곱 가지예요." /></section>
       {decisions.map((d, i) => (
         <section key={d.h} className="dt-dec">
@@ -254,7 +252,13 @@ export default function SkuCase() {
             <div className="sd-dec"><i>0{i + 1}</i><h2>{d.h}</h2></div>
             <dl>{d.rows.map(([k, v]) => <div key={k} className={k === "결정" ? "is-key" : undefined}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
           </div>
-          {d.shots.length > 0 && (
+          {d.points && (
+            <div className="wl-trust wc-home">
+              <Image quality={90} src={`${IMG}/${d.shots[0].src}`} alt={d.shots[0].alt} width={d.shots[0].w} height={d.shots[0].h} sizes="(max-width: 760px) 70vw, 380px" />
+              <ol>{d.points.map(([h, t], n) => <li key={h}><i>{"①②③"[n]}</i><div><strong>{h}</strong><p>{t}</p></div></li>)}</ol>
+            </div>
+          )}
+          {!d.points && d.shots.length > 0 && (
             <div className={`dt-shots is-${d.layout}`}>
               {d.shots.map((s) => (
                 <figure key={s.k}><div><Image quality={90} src={`${IMG}/${s.src}`} alt={s.alt} width={s.w} height={s.h} sizes="(max-width: 760px) 92vw, 62vw" /></div><figcaption><b>{s.k}</b><p>{s.t}</p></figcaption></figure>
@@ -265,14 +269,20 @@ export default function SkuCase() {
       ))}
 
       <section className="sd-sec">
-        <Head en="From Rules to Launch" ko="11월 25일부터 12월 1일까지, 디자인 규칙에서 배포까지 이어진 과정이에요." />
-        <ol className="sd-rows is-steps">{steps.map(([d, h, t]) => <li key={d}><i>{d}</i><strong>{h}</strong><p>{t}</p></li>)}</ol>
+        <Head en="Final Screens" ko="사용자는 둘이에요. 스노우볼을 만든 주인과 장식을 다는 친구. 친구가 링크만 받고 바로 달 수 있도록 가입을 뺐어요." />
+        <ol className="sd-rows">{flow.map(([en, ko, t], i) => <li key={en}><i>0{i + 1}</i><b lang="en">{en}</b><div><strong>{ko}</strong><p>{t}</p></div></li>)}</ol>
+        <div className="sd-screens">{screens.map((s) => <Phone key={s.k} s={s} sizes="(max-width: 760px) 45vw, 220px" />)}</div>
       </section>
 
       <section className="sd-sec">
         <Head en="Before and After" ko="화면을 재고 고친 결과예요." />
         <dl className="sd-big">{numbers.map(([k, a, b]) => <div key={k}><dt>{k}</dt><dd><small className="is-from">{a} →</small>{b}</dd></div>)}</dl>
         <p className="sd-note"><b>팀 결과</b> 배포 뒤 만들어진 스노우볼 63개 중 41개(65%)가 장식을 받았어요. 11월 29일 밤 기준이고, 팀이 확인하려고 만든 스노우볼도 들어 있어요.</p>
+      </section>
+
+      <section className="sd-sec">
+        <Head en="From Rules to Launch" ko="11월 25일부터 12월 1일까지, 디자인 규칙에서 배포까지 이어진 과정이에요." />
+        <ol className="sd-rows is-steps">{steps.map(([d, h, t]) => <li key={d}><i>{d}</i><strong>{h}</strong><p>{t}</p></li>)}</ol>
       </section>
 
       <section className="dt-dec">
@@ -287,8 +297,8 @@ export default function SkuCase() {
         <Head en="What I Learned" />
         <ul>{learned.map(([a, b]) => <li key={a}><b>{a}</b><span>{b}</span></li>)}</ul>
         <p className="dt-links">
-          <a className="btn" href="https://snowglobe-rolling-paper.vercel.app" target="_blank" rel="noreferrer">서비스 열기 <i aria-hidden="true">↗</i></a>
-          <a className="btn" href="https://github.com/campteam3/Team-Project-2" target="_blank" rel="noreferrer">GitHub <i aria-hidden="true">↗</i></a>
+          <a className="btn" href="https://snowglobe-rolling-paper.vercel.app" target="_blank" rel="noreferrer">스꾸 서비스 열기 <i aria-hidden="true">↗</i></a>
+          <a className="btn" href="https://github.com/campteam3/Team-Project-2" target="_blank" rel="noreferrer">GitHub 레포 보기 <i aria-hidden="true">↗</i></a>
         </p>
       </section>
       <nav className="dt-foot" aria-label="케이스 이동"><Link href="/work" lang="en">← Work</Link></nav>

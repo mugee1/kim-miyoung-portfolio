@@ -104,3 +104,32 @@
   .sd .dt-shots.is-one figure > div { overflow-x: auto; place-items: start; }
   .sd .dt-shots.is-one img { width: 860px; max-width: none; }
 }
+
+/* 화면 하나 + 번호 설명 (웨어아유 결정 1, 스꾸 결정 3) */
+.wl-trust { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.wl-trust img { width: min(100%, 380px); height: auto; justify-self: center; }
+.wl-trust ol { list-style: none; margin: 0; padding: 0; }
+.wl-trust li { display: grid; grid-template-columns: 56px 1fr; padding: 26px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.4; }
+.wl-trust li:last-child { border-bottom: 1px solid var(--line); }
+.wl-trust i { font-style: normal; color: var(--blue); line-height: 28px; }
+.wl-trust strong { font-size: 20px; font-weight: 600; }
+.wl-trust li p { color: var(--ink-2); margin-top: 6px; }
+.wc-home { margin-top: 64px; }
+@media (max-width: 760px) {
+  .wl-trust { grid-template-columns: minmax(0, 1fr); }
+  .wl-trust img { width: 70%; }
+  .wl-trust li { grid-template-columns: 40px 1fr; }
+}
+
+/* 스꾸 결정 1의 그림 세 장. PC는 나란히, 휴대폰은 시안 두 장 위아래 + 완성 */
+.dt-shots.is-trio { --h: clamp(260px, 26vw, 400px); grid-template-columns: 1.41fr 1.41fr 0.8fr; }
+.dt-shots.is-trio figure > div { height: var(--h); }
+.dt-shots.is-trio img { width: 100%; height: var(--h); object-fit: cover; }
+.dt-shots.is-trio figure:last-child img { width: auto; height: calc(var(--h) - 32px); }
+@media (max-width: 760px) {
+  .dt .dt-shots.is-trio { grid-template-columns: minmax(0, 1fr); }
+  .dt-shots.is-trio figure + figure { margin-top: 32px; }
+  .dt-shots.is-trio figure > div { height: auto; }
+  .dt-shots.is-trio img { height: auto; }
+  .dt-shots.is-trio figure:last-child img { width: 66%; height: auto; margin: 20px 0; }
+}
