@@ -293,6 +293,8 @@ main { position: relative; z-index: 1; }
   margin-top: -80px; opacity: 0; will-change: transform, opacity;
 }
 .fl-desc-en { margin: 0 0 20px; font-size: clamp(20px, 1.7vw, 28px); line-height: 1.3; font-weight: 300; letter-spacing: -0.01em; }
+.fl-desc-main { margin: 0; font-family: var(--font-sans), sans-serif; font-size: clamp(20px, 1.7vw, 28px); line-height: 1.5; letter-spacing: -0.01em; word-break: keep-all; }
+.fl-desc-main span { display: block; }
 .fl-desc-ko { margin: 0; font-family: var(--font-sans), sans-serif; font-size: 16px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
 
 .fl-end {
