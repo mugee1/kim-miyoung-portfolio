@@ -24,13 +24,13 @@ const experience: Entry[] = [
     period: "2020.10 — 2025.03",
     name: "디지털스튜디오일오삼",
     role: "4년 6개월",
-    description: "아파트 분양·기업 홈페이지부터 웹앱, 프로모션 배너, 광고 소재까지 디자인했습니다. 여러 홈페이지의 메인 시안과 디자인 가이드를 맡았고, 개발 화면 검수와 오픈 후 관리까지 했습니다.",
+    description: "에이전시에서 고객사의 아파트 분양·기업 홈페이지부터 웹앱, 프로모션 배너, 광고 소재까지 디자인했습니다. 여러 홈페이지의 메인 시안과 디자인 가이드를 맡았고, 개발 화면 검수와 오픈 후 관리까지 했습니다.",
   },
   {
     period: "2019.08 — 2020.05",
     name: "리미티드제로",
     role: "10개월",
-    description: "한국과 베트남의 채용 플랫폼에서 정보 구조와 사용자 흐름을 설계하고 디자인 시스템을 만들었습니다.",
+    description: "한국과 베트남의 채용 플랫폼에서 정보 구조와 사용자 흐름을 정리하고 화면을 설계했습니다.",
   },
 ];
 
@@ -77,9 +77,9 @@ const decisions = [
 ];
 
 const steps = [
-  { when: "Then", title: "이유를 말하지 못했습니다", body: "구현이 어렵겠다는 말에 시안을 다시 그렸는데 고객은 처음 안을 골랐습니다. 저는 처음 안이 왜 더 나은지 설명하지 못했습니다." },
-  { when: "So", title: "모르는 것부터 배웠습니다", body: "구현을 알고 싶어서 회사에 다니며 컴퓨터과학을 전공했습니다. 사용자를 알고 싶어서 조사와 테스트도 배웠습니다." },
-  { when: "Now", title: "이제 이유를 말할 수 있습니다", body: "사용자 반응을 보고 개발자와 확인한 다음 시안을 정합니다. 그래서 왜 이 화면인지 설명할 수 있습니다." },
+  { when: "Code", title: "개발자와 구체적으로 이야기합니다", body: "실무에서 HTML과 CSS를 직접 수정했고, 회사에 다니며 컴퓨터과학을 공부했습니다. 시안의 의도와 구현 방법을 함께 이야기합니다." },
+  { when: "User", title: "사용자의 반응을 근거로 정합니다", body: "UX/UI 과정에서 팀과 함께 81명에게 설문하고 9명을 인터뷰했습니다. 사용자 테스트의 결과로 화면을 고쳤습니다." },
+  { when: "AI", title: "시안에서 출시까지 함께합니다", body: "Claude Code로 스꾸의 화면을 직접 구현했습니다. 팀과 함께 앱인토스에 출시해 100명이 이용했습니다. AI가 만든 결과도 직접 써 보며 확인합니다." },
 ];
 
 function Timeline({ entries }: { entries: Entry[] }) {
@@ -106,7 +106,7 @@ export default function About() {
               <Image className="ab-ribbon" src={ribbon} alt="" unoptimized />
               <canvas className="fl-canvas" aria-hidden="true" />
               <h1 lang="en">About me</h1>
-              <p className="ab-float"><span>처음 자리로 돌아왔지만</span> <span>이제는 이유를 압니다.</span></p>
+              <p className="ab-float"><span>사용자가 막힌 곳을 찾아</span> <span>쉬운 화면으로 풀어냅니다.</span></p>
               <a className="cue" href="#intro">SCROLL TO EXPLORE <i aria-hidden="true">↓</i></a>
             </div>
           </div>
@@ -114,7 +114,7 @@ export default function About() {
           <div className="ab-intro" id="intro">
             <div className="ab-story">
               <p className="ab-line"><span lang="en">Product Designer</span><strong>김미영</strong></p>
-              <h2>제 마음에 드는 시안도<br />한 번 더 묻고 정합니다.</h2>
+              <h2>실무를 하며 부족했던 것을<br />하나씩 배워 채웠습니다.</h2>
             </div>
             <ol className="ab-steps">
               {steps.map(({ when, title, body }) => (
