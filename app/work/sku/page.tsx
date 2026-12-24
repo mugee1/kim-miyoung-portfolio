@@ -11,6 +11,7 @@ import "../detail.css";
 import "../case.css";
 import "../color.css";
 import ThemeBand from "./ThemeBand";
+import TossButton from "./TossButton";
 
 /* 스꾸 상세 (12/22 자세한 구성으로 바꿈, 회의록 21회차). 움직임은 첫 영상이 줄어드는 것과 글자 반응(TextDrift) 둘. 근거 = 2차 폴더 PRD · DESIGN · FEEDBACK · 위임 로그. 12/23 웨어아유 흐름에 맞춤: 완성 화면을 결정 뒤로, 버린 안 추가 */
 export const metadata: Metadata = {
@@ -69,9 +70,9 @@ const decisions: { h: string; rows: [string, string][]; layout: string; shots: S
   {
     h: "명판이 곧 이름 입력칸",
     rows: [
-      ["고민", "이름을 아래쪽 카드에 적게 할까, 받침대 명판에 바로 적게 할까?"],
-      ["결정", "명판에 바로 적고, 버튼은 아래 도크에 모으기"],
-      ["이유", "누구의 스노우볼인지 바로 보이고, 버튼이 스노우볼을 가리지 않아요. 팀 의견을 듣고 시안 A의 도크와 시안 B의 명판을 모아 시안 C를 제안했고, 이 안이 최종 화면이 됐어요."],
+      ["고민", "이름을 아래쪽 카드에 적을까, 받침대 명판에 적을까?"],
+      ["결정", "시안 A의 도크와 시안 B의 명판을 합친 시안 C를 제안하기"],
+      ["이유", "누구의 스노우볼인지 바로 보여요."],
     ],
     layout: "trio",
     shots: [
@@ -83,9 +84,9 @@ const decisions: { h: string; rows: [string, string][]; layout: string; shots: S
   {
     h: "입력칸은 입력칸처럼 보이게",
     rows: [
-      ["고민", "명판에 이름을 적을 수 있다는 것을 사람들이 알아채지 못했어요."],
+      ["고민", "명판에 이름을 적을 수 있다는 것을 알아채지 못했어요."],
       ["결정", "명판 안에 밝은 칸을 넣고, 비어 있으면 말풍선으로 안내하기"],
-      ["이유", "만든 사람 눈에는 입력칸이어도, 처음 보는 사람에게는 그냥 글자일 수 있어요."],
+      ["이유", "처음 보는 사람에게는 그냥 글자로 보일 수 있어요."],
     ],
     layout: "half",
     shots: [
@@ -96,10 +97,10 @@ const decisions: { h: string; rows: [string, string][]; layout: string; shots: S
   {
     h: "고를 것은 항상 보이게",
     rows: [
-      ["고민", "휴대폰의 좁은 화면에서 꾸밀 곳과 선택지를 어떻게 함께 보여 줄까?"],
+      ["고민", "좁은 화면에 꾸밀 곳과 선택지를 어떻게 함께 보여 줄까?"],
       ["결정", "도크를 두 개로 나눠 누르지 않아도 선택지가 보이게 하기"],
-      ["버린 안", "꾸밀 곳을 누르면 선택지가 아래에서 올라오는 방식. 직접 써 보니 정렬이 맞지 않고 선택지가 눈에 띄지 않았어요."],
-      ["남긴 규칙", "디자인 규칙 문서의 원칙 4 “고를 것은 항상 보이게”가 됐어요."],
+      ["버린 안", "누르면 아래에서 올라오는 선택지. 써 보니 눈에 띄지 않았어요."],
+      ["이유", "숨겨 두면 선택지가 있는지조차 모를 수 있어요."],
     ],
     layout: "points",
     shots: [{ k: "완성", src: "hi/phone-decorate.webp", w: 1248, h: 2610, alt: "도크 두 개가 항상 보이는 휴대폰 꾸미기 화면" }],
@@ -112,10 +113,10 @@ const decisions: { h: string; rows: [string, string][]; layout: string; shots: S
   {
     h: "스노우볼은\n작아지지 않게",
     rows: [
-      ["고민", "아이폰에서 로그인 칸을 누르면 키보드가 올라오면서 스노우볼이 작아졌어요."],
+      ["고민", "아이폰에서 키보드가 올라오면 스노우볼이 작아졌어요."],
       ["결정", "스노우볼을 줄이지 않고 화면 전체를 올리기"],
-      ["버린 안", "입력 카드만 올리기. AI의 숫자 검사는 통과했지만, 아이폰에서 보니 카드가 스노우볼을 가리고 제목도 사라졌어요."],
-      ["남긴 규칙", "디자인 규칙 문서에 “스노우볼 크기 유지”를 추가했어요."],
+      ["버린 안", "입력 카드만 올리기. 카드가 스노우볼을 가렸어요."],
+      ["남긴 규칙", "디자인 규칙에 “스노우볼 크기 유지”를 추가했어요."],
     ],
     layout: "half",
     shots: [
@@ -126,9 +127,9 @@ const decisions: { h: string; rows: [string, string][]; layout: string; shots: S
   {
     h: "생일만 밝은 화면으로",
     rows: [
-      ["고민", "세 테마의 주 버튼을 모두 금색으로 바꿀까, 생일만 밝은 화면으로 바꿀까?"],
+      ["고민", "생일도 다른 두 테마처럼 어둡게 할까, 밝게 할까?"],
       ["결정", "생일만 밝게 바꾸고, 버튼의 모양과 자리는 그대로 두기"],
-      ["이유", "색만 바꿔 일관성을 지켰어요. 코랄 위 흰 글자는 대비가 2.5:1이라 읽기 어려워서, 5.0:1인 남색 글자를 썼어요."],
+      ["이유", "생일 하면 떠오르는 하얀 케이크에 톤을 맞췄어요. 어두운 두 테마와 다른 분위기를 만나는 재미도 주고 싶었어요."],
     ],
     layout: "pair",
     shots: [
@@ -139,10 +140,10 @@ const decisions: { h: string; rows: [string, string][]; layout: string; shots: S
   {
     h: "다른 테마가 있다는 걸\n알 수 있게",
     rows: [
-      ["고민", "앱인토스로 들어온 사람은 생일과 새해 테마가 있는지 알기 어려웠어요. 그렇다고 버튼을 늘리면 휴대폰 화면이 복잡해졌어요."],
+      ["고민", "앱인토스로 들어온 사람은 다른 테마가 있는지 알기 어려웠어요."],
       ["결정", "버튼 하나에 테마 이름을 붙이고, 안내를 잠깐 띄우기"],
-      ["버린 안", "항상 보이는 탭. 다섯 가지 안 중 가장 직관적이었지만, 휴대폰에서는 버튼이 너무 많아 보였어요."],
-      ["이유", "버튼을 늘리지 않아도, 지금 테마의 이름과 다른 테마가 있다는 것이 보여요."],
+      ["버린 안", "항상 보이는 탭. 버튼이 너무 많아 보였어요."],
+      ["이유", "버튼을 늘리지 않고도 다른 테마가 있다는 것이 보여요."],
     ],
     layout: "pair is-top",
     shots: [
@@ -153,9 +154,9 @@ const decisions: { h: string; rows: [string, string][]; layout: string; shots: S
   {
     h: "“39 / 39” 표시는 빼기",
     rows: [
-      ["고민", "장식 39개가 다 차면 나오던 “완성 · 39 / 39”가 달성해야 하는 목표처럼 보였어요."],
+      ["고민", "“완성 · 39 / 39”가 달성해야 하는 목표처럼 보였어요."],
       ["결정", "숫자를 빼고 “마음으로 가득 찼어요”라는 제목과 종이 조각으로 축하하기"],
-      ["이유", "마음을 모으는 서비스의 취지와 맞지 않았어요. 팀에 먼저 공유하고 동의를 받았어요."],
+      ["이유", "마음을 모으는 서비스의 취지와 맞지 않았어요."],
     ],
     layout: "none",
     shots: [],
@@ -166,7 +167,7 @@ const steps = [
   ["11.25", "디자인 규칙 · 시안 · 첫 구현", "질문 10개에 답하며 규칙을 정하고, 시안 A · B · C를 비교해 C로 화면을 만들었어요."],
   ["11.26", "1차 피드백 반영", "맡은 15건 중 13건을 고치고, 2건은 이유를 적고 그대로 뒀어요."],
   ["11.27 – 12.01", "휴대폰에서 보며 다듬기", "세 테마를 휴대폰에서 확인하고, 생일 화면과 테마 버튼, 로그인 화면을 고쳤어요."],
-  ["출시", "웹 · 앱인토스", "웹에 먼저 배포하고 토스 미니앱으로도 출시했어요. 앱인토스 심사에서 겹친 뒤로 가기 버튼과 자체 로그인 때문에 두 번 반려됐고, 팀이 토스 앱의 기준에 맞게 고쳤어요."],
+  ["출시", "웹 · 앱인토스", "웹에 먼저 배포하고 앱인토스로도 출시했어요. 심사에서 두 번 반려됐고, 팀이 토스 앱의 기준에 맞게 고쳤어요."],
 ];
 
 const numbers = [
@@ -186,7 +187,7 @@ const work = [
 const learned = [
   ["AI 검사를 통과해도 내 휴대폰에서 직접 봐야 해요.", "PC 흉내와 자동 캡처는 아이폰에서 보이는 것과 달랐어요."],
   ["두 안을 비교하려면 무엇만 바꿀지 먼저 정해야 해요.", "나머지를 같게 두어야 차이가 보여요."],
-  ["테스트한 날 바로 기록해야 해요.", "팀끼리 테스트하며 고칠 점을 찾아 고쳤지만, 무엇을 고쳤는지 기록이 남지 않았어요."],
+  ["테스트한 날 바로 기록해야 해요.", "팀끼리 테스트하며 고쳤지만, 무엇을 고쳤는지 기록이 남지 않았어요."],
 ];
 
 const Head = ({ en, ko }: { en: string; ko?: string }) => <header className="sd-head"><h2 lang="en">{en}</h2>{ko && <p>{ko}</p>}</header>;
@@ -205,9 +206,7 @@ export default function SkuCase() {
       <section className="dt-intro">
         <div>
           <h1><span lang="en">{SKU_NAME}</span> : <span className="dt-ko">스꾸</span></h1>
-          <p>생일과 연말에 받은 축하 메시지는 단톡방에서 금방 흘러가요. 스꾸는 그 마음을 스노우볼 하나에 모아 두는 3D 롤링페이퍼예요.</p>
-          <p>생일 · 크리스마스 · 새해 중 하나를 골라 스노우볼을 꾸미고 링크를 보내면, 친구들이 가입 없이 들어와 메시지를 담은 장식을 달아 줘요. 장식이 하나씩 늘면서 스노우볼도 점점 채워져요.</p>
-          <p>주인은 장식을 눌러 메시지를 읽고, 스노우볼을 손으로 돌려 보거나 휴대폰을 흔들어 눈을 내릴 수 있어요. 마음에 드는 순간은 이미지로 저장할 수 있어요.</p>
+          <p>친구들의 축하 메시지를 스노우볼 하나에 모으는 3D 롤링페이퍼예요. 링크를 받은 친구가 가입 없이 장식을 달면, 주인이 장식을 눌러 메시지를 읽어요.</p>
         </div>
         <Image quality={90} src={`${IMG}/hi/phone-home.webp`} alt="스꾸 홈 화면" width={1248} height={2610} sizes="(max-width: 760px) 76vw, 420px" />
         <dl className="dt-facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
@@ -218,20 +217,20 @@ export default function SkuCase() {
       </section>
 
       <section className="sd-sec">
-        <Head en="Background" ko="단톡방 인사는 금방 흘러가고, 온라인 롤링페이퍼는 글 목록에 가까워 다시 꺼내 보지 않게 돼요. 팀이 캠프 동기 15명에게 물어본 결과도 그랬어요. 그래서 메시지가 모여 하나의 장면이 되는 경험을 목표로 잡았어요." />
+        <Head en="Background" ko="단톡방의 축하 인사는 금방 흘러가요. 그래서 메시지가 모여 하나의 장면이 되게 했어요." />
         <dl className="sd-big">{survey.map(([n, u, t]) => <div key={t}><dt>{t}</dt><dd>{n}<small>{u}</small></dd></div>)}</dl>
       </section>
 
       <section className="sd-sec">
-        <Head en="Design Essence" ko="화면을 그리기 전에 디자인 규칙부터 정했어요. 모든 화면은 이 네 가지를 기준으로 만들었어요." />
+        <Head en="Design Essence" ko="화면을 그리기 전에 네 가지 기준부터 정했어요." />
         <ol className="sd-rows">{essence.map(([en, ko, t], i) => <li key={en}><i>0{i + 1}</i><b lang="en">{en}</b><div><strong>{ko}</strong><p>{t}</p></div></li>)}</ol>
       </section>
 
       <section className="sd-scene">
         <Image quality={90} className="sd-scene-bg" src={`${IMG}/village-web.webp`} alt="" fill sizes="100vw" />
-        <Head en="One Globe, Three Themes" ko="구조는 하나로 두고 테마마다 모델과 장식, 배경, 음악이 달라져요." />
+        <Head en="One Globe, Three Themes" ko="구조는 그대로 두고 모델과 장식, 배경, 음악만 바꿨어요." />
         <div className="sd-themes">{themes.map((s) => <Phone key={s.k} s={s} sizes="(max-width: 760px) 30vw, 300px" />)}</div>
-        <p className="sd-credit">3D 장면은 팀원 A와 B가 중심이 되어 만들었고, 저는 생일 스노우볼 모델을 다듬었어요.</p>
+        <p className="sd-credit">3D 장면은 팀원 A와 B가 중심이 되어 만들었고, 생일 스노우볼은 제가 맡았어요. 생일 모델의 재질과 소품은 팀원이 더 다듬어 줬어요.</p>
       </section>
 
       <section className="sd-sec">
@@ -248,7 +247,7 @@ export default function SkuCase() {
         <div className="sd-kit">{kit.map(([n, src, t, w, h]) => <figure key={n}><Image quality={90} src={`${IMG}/${src}`} alt={t} width={w} height={h} sizes="(max-width: 760px) 92vw, 33vw" /><figcaption><b lang="en">{n}</b><span>{t}</span></figcaption></figure>)}</div>
       </section>
 
-      <section className="sd-sec sd-last"><Head en="Design Decisions" ko="나란히 놓고 비교하고, 직접 써 보며 정한 일곱 가지예요." /></section>
+      <section className="sd-sec sd-last"><Head en="Design Decisions" /></section>
       {decisions.map((d, i) => (
         <section key={d.h} className="dt-dec">
           <div className="dt-text">
@@ -272,24 +271,24 @@ export default function SkuCase() {
       ))}
 
       <section className="sd-sec">
-        <Head en="Final Screens" ko="사용자는 둘이에요. 스노우볼을 만든 주인과 장식을 다는 친구. 친구가 링크만 받고 바로 달 수 있도록 가입을 뺐어요." />
+        <Head en="Final Screens" ko="친구는 가입 없이 링크만으로 장식을 달 수 있어요." />
         <ol className="sd-rows">{flow.map(([en, ko, t], i) => <li key={en}><i>0{i + 1}</i><b lang="en">{en}</b><div><strong>{ko}</strong><p>{t}</p></div></li>)}</ol>
         <div className="sd-screens">{screens.map((s) => <Phone key={s.k} s={s} sizes="(max-width: 760px) 45vw, 220px" />)}</div>
       </section>
 
       <section className="sd-sec">
-        <Head en="Before and After" ko="화면을 재고 고친 결과예요." />
+        <Head en="Before and After" />
         <dl className="sd-big">{numbers.map(([k, a, b]) => <div key={k}><dt>{k}</dt><dd><small className="is-from">{a} →</small>{b}</dd></div>)}</dl>
         <p className="sd-note"><b>팀 결과</b> 배포 뒤 만들어진 스노우볼 63개 중 41개(65%)가 장식을 받았어요. 11월 29일 밤 기준이고, 팀이 확인하려고 만든 스노우볼도 들어 있어요.</p>
       </section>
 
       <section className="sd-sec">
-        <Head en="From Rules to Launch" ko="11월 25일부터 12월 1일까지, 디자인 규칙에서 배포까지 이어진 과정이에요." />
+        <Head en="From Rules to Launch" />
         <ol className="sd-rows is-steps">{steps.map(([d, h, t]) => <li key={d}><i>{d}</i><strong>{h}</strong><p>{t}</p></li>)}</ol>
       </section>
 
       <section className="dt-dec">
-        <Head en="AI and Me" ko="AI가 만들고 검사한 것, 내가 결정하고 확인한 것을 나눴어요." />
+        <Head en="AI and Me" ko="AI가 한 일과 제가 결정한 일을 나눴어요." />
         <table>
           <thead><tr><th>AI가 한 것</th><th>내가 결정하고 확인한 것</th></tr></thead>
           <tbody>{work.map(([a, b]) => <tr key={a}><td>{a}</td><td>{b}</td></tr>)}</tbody>
@@ -299,10 +298,11 @@ export default function SkuCase() {
       <section className="dt-dec">
         <Head en="What I Learned" />
         <ul>{learned.map(([a, b]) => <li key={a}><b>{a}</b><span>{b}</span></li>)}</ul>
-        <p className="dt-links">
+        <div className="dt-links">
           <a className="btn" href="https://snowglobe-rolling-paper.vercel.app" target="_blank" rel="noreferrer">스꾸 서비스 열기 <i aria-hidden="true">↗</i></a>
+          <TossButton />
           <a className="btn" href="https://github.com/campteam3/Team-Project-2" target="_blank" rel="noreferrer">GitHub 레포 보기 <i aria-hidden="true">↗</i></a>
-        </p>
+        </div>
       </section>
       <nav className="dt-foot" aria-label="케이스 이동"><Link href="/work" lang="en">← Work</Link></nav>
     </article>

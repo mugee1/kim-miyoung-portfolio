@@ -58,6 +58,8 @@
 .dt-dec li b { display: block; font-size: 21px; line-height: 1.45; font-weight: 600; margin-bottom: 12px; }
 .dt-dec li span { font-size: 17px; line-height: 1.7; }
 .dt-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 72px !important; }
+.toss-qr { display: block; width: 220px; height: 220px; margin: 0 auto 24px; border-radius: 14px; }
+.dt-links .soon-pop-title { margin: 0 0 24px; font-size: 20px; color: var(--ink); }
 
 @media (max-width: 760px) {
   .dt-text, .dt-shots[class*="is-"], .dt-dec ul { grid-template-columns: minmax(0, 1fr); }
