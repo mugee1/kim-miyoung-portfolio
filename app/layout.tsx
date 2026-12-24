@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description: "사용하기 쉽고 구현하기 좋은 화면을 위해 상대의 자리에서 한 번 더 보는 Product Designer 김미영입니다. AI 코디 진단 앱 웨어아유, 스노우볼 롤링페이퍼 스꾸의 디자인 과정을 담았습니다.",
   openGraph: { title: "김미영 포트폴리오 | Product Designer", description: "사용하기 쉽고 구현하기 좋은 화면을 위해 상대의 자리에서 한 번 더 보는 Product Designer 김미영입니다. AI 코디 진단 앱 웨어아유, 스노우볼 롤링페이퍼 스꾸의 디자인 과정을 담았습니다.", type: "website", locale: "ko_KR" },
   twitter: { card: "summary_large_image" },
-  verification: { google: "maEluMjN1wzN3RZwTL0IOLA3rcZM3fIOT7nJJRn3X5U" }, // 구글 서치 콘솔 소유 확인용
+  verification: { google: "maEluMjN1wzN3RZwTL0IOLA3rcZM3fIOT7nJJRn3X5U", other: { "naver-site-verification": "21b26516b92d60707524c46506dcedb31d097737" } }, // 구글 서치 콘솔 · 네이버 서치어드바이저 소유 확인용
   other: { "pofol-verify": "pofol-verify-515a1cbb412d1190" }, // 포폴(pofol.works) 소유 확인용
 };
 
