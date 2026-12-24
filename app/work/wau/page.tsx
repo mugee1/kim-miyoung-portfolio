@@ -82,19 +82,19 @@ const screens: Shot[] = [
   phone("준비 완료", "phone-start", "코디닥터 어니가 진단 준비를 마쳤다고 알려 주는 화면"),
   phone("약속 입력", "phone-input", "코디 사진과 약속을 입력하는 화면"),
   phone("진단 결과", "phone-result", "코디 진단 결과 화면"),
-  phone("투표 결과", "phone-voted", "사람들의 투표 결과가 그래프로 보이는 화면"),
+  phone("상담 결과", "phone-voted", "코디상담에 모인 의견이 그래프로 보이는 화면"),
 ];
 
-const ut = [["5", "/ 5명", "AI 코디 진단 받기"], ["3", "/ 5명", "진단 결과로 투표 글 올리기"], ["5", "/ 5명", "투표 결과 확인하기"]];
+const ut = [["5", "/ 5명", "AI 코디 진단 받기"], ["3", "/ 5명", "진단 결과로 코디상담 글 올리기"], ["5", "/ 5명", "코디상담 결과 확인하기"]];
 
 const decisions: { h: string; rows: [string, string][]; layout: string; shots: Shot[] }[] = [
   {
     h: "진단이 광고로\n읽히지 않게",
     rows: [
-      ["고민", "진단 요약 바로 아래에 상품 추천이 있었어요. 5명 중 3명이 진단을 광고로 읽었고, “결국 상술이구나”라는 말도 나왔어요."],
+      ["고민", "5명 중 3명이 진단 바로 아래의 상품 추천을 광고로 읽었어요."],
       ["결정", "판단 근거를 먼저 보여 주고, 상품 추천은 진단을 다 읽은 뒤에 두기"],
-      ["버린 안", "상품 추천 없애기. 광고 같은 느낌은 바로 사라지지만, 진단 비용을 메울 수익도 사라져요."],
-      ["이유", "추천은 남기되 두 곳에 있던 것을 하나로 줄이고, 진단을 다 읽은 뒤에 만나게 했어요."],
+      ["버린 안", "추천 없애기. 진단 비용을 메울 수익도 사라져요."],
+      ["이유", "추천 자체보다, 근거보다 먼저 나온 위치가 문제라고 봤어요."],
     ],
     layout: "pair",
     shots: [
@@ -103,38 +103,37 @@ const decisions: { h: string; rows: [string, string][]; layout: string; shots: S
     ],
   },
   {
-    h: "사람에게 묻는 길은\n진단 바로 뒤에",
+    h: "AI에게 진단받고,\n사람에게 한 번 더",
     rows: [
-      ["고민", "진단 결과에서 바로 물어볼 수 있을 줄 알고 찾다가, 길이 없어 여러 화면을 헤맸어요. 5명 중 2명은 투표 글을 올리지 못했어요."],
-      ["결정", "진단이 끝나는 자리에 “다른 사람의 의견도 들어볼까요?” 배너 두기"],
-      ["버린 안", "화면 아래에 고정한 ‘투표 올리기’ 버튼. 가장 눈에 띄지만, 투표를 꼭 거쳐야 하는 단계처럼 보여요."],
-      ["이유", "묻기 싫거나 비방이 걱정되는 사람에게 늘 떠 있는 버튼은 부담이 될 수 있어요. 확신이 서지 않을 때만 고르게 했어요."],
+      ["고민", "사람에게 묻는 기능을 AI 진단과 따로 두었는데, AI 진단만으로는 확신할 수 없다는 의견이 나왔어요."],
+      ["결정", "진단 결과에서 코디상담으로 바로 이어지게 하기"],
+      ["이유", "AI의 진단을 사람의 의견으로 교차 검증할 수 있어요. 진단 없이 상담만 받을 수도 있어요."],
     ],
     layout: "pair",
     shots: [
-      phone("1차 UT 때", "before-end", "투표로 가는 길이 없는 1차 테스트 진단 화면의 끝부분", "진단이 끝나도 사람에게 묻는 길이 없어요."),
-      phone("완성", "after-end", "진단 아래에 의견을 묻는 배너가 있는 완성 화면", "진단 바로 아래에서 투표로 이어져요."),
+      phone("1차 UT 때", "before-end", "코디상담으로 가는 길이 없는 1차 테스트 진단 화면의 끝부분", "진단이 끝나도 사람에게 묻는 길이 없어요."),
+      phone("완성", "after-end", "진단 아래에 의견을 묻는 배너가 있는 완성 화면", "진단 바로 아래에서 코디상담으로 이어져요."),
     ],
   },
   {
     h: "이름만 보고도\n하는 일을 알 수 있게",
     rows: [
-      ["고민", "커뮤니티 이름이 ‘스타일톡’이었어요. 스타일을 묻는다는 뜻이었지만, 참여자는 사진을 자랑하는 곳으로 알았어요."],
+      ["고민", "참여자는 ‘스타일톡’을 사진을 자랑하는 곳으로 알았어요."],
       ["결정", "‘스타일톡’을 ‘코디상담’으로 바꾸기"],
-      ["이유", "코디를 물어보는 곳이라는 것이 이름에서 바로 보여요."],
+      ["이유", "코디를 물어보는 곳이라는 것이 바로 보여요."],
     ],
     layout: "pair is-top",
     shots: [
       phone("1차 UT 때", "before-talk", "화면 이름이 스타일톡인 1차 테스트 커뮤니티 화면", "화면 이름이 ‘스타일톡’이에요."),
-      phone("완성", "after-talk", "화면 이름이 코디상담인 완성 화면", "‘코디상담’으로 바꾸고, 투표 중인 글을 글머리에 표시했어요."),
+      phone("완성", "after-talk", "화면 이름이 코디상담인 완성 화면", "화면 이름을 ‘코디상담’으로 바꿨어요."),
     ],
   },
   {
     h: "점수 대신\n코디닥터의 말로",
     rows: [
-      ["고민", "코디가 얼마나 맞는지 점수로 보여 줄까, 말로 풀어 줄까?"],
-      ["결정", "항목마다 판정 칩 하나와 이유 한 문장, 어니의 팁으로 보여 주기"],
-      ["이유", "점수는 평가받는 느낌을 줘요. 칩만 봐도 어디를 고칠지 보이고, 이유가 궁금하면 펼쳐서 읽을 수 있어요."],
+      ["고민", "점수로 보여 줄까, 말로 풀어 줄까?"],
+      ["결정", "점수 대신, 판정과 이유를 코디닥터의 말로 전하기"],
+      ["이유", "점수는 평가받는 느낌을 줘서, 조언처럼 들리게 하고 싶었어요."],
     ],
     layout: "pair is-card",
     shots: [
@@ -145,9 +144,9 @@ const decisions: { h: string; rows: [string, string][]; layout: string; shots: S
   {
     h: "친근한 어니,\n믿음직한 코디닥터",
     rows: [
-      ["고민", "AI에게 내 옷차림을 진단받는 일은 낯설 수 있어요. 귀엽기만 하면 진단이 가벼워 보여요."],
+      ["고민", "AI 진단은 낯설고, 귀엽기만 하면 가벼워 보여요."],
       ["결정", "평소에는 고양이 ‘어니’, 진단할 때는 안경과 가운을 입은 ‘코디닥터 어니’"],
-      ["이유", "친근한 모습으로 거부감을 줄이고, 진단하는 순간에는 믿음을 주고 싶었어요."],
+      ["이유", "거부감은 줄이고, 진단할 때는 믿음을 주고 싶었어요."],
     ],
     layout: "pair is-doll",
     shots: [
@@ -158,9 +157,9 @@ const decisions: { h: string; rows: [string, string][]; layout: string; shots: S
 ];
 
 const learned = [
-  ["믿음은 색과 캐릭터보다 근거에서 나와요.", "그래서 입력한 약속과 날씨를 맨 위에 보여 주고, 판단한 이유를 문장으로 풀었어요."],
-  ["고친 화면도 다시 확인해야 해요.", "2차 테스트를 하지 못해, 바꾼 화면이 정말 나아졌는지는 아직 몰라요. 다음에는 2차 테스트를 일정에 먼저 넣을 거예요."],
-  ["무엇을 잴지 먼저 정해야 해요.", "진단 전후로 “이 옷을 입고 나갈 자신이 있나요?”를 물었다면, 확신이 커졌는지 비교할 수 있었을 거예요."],
+  ["믿음은 색과 캐릭터보다 근거에서 나와요.", "그래서 판단한 이유를 문장으로 보여 줬어요."],
+  ["고친 화면도 다시 확인해야 해요.", "2차 테스트를 하지 못해, 정말 나아졌는지는 아직 몰라요."],
+  ["무엇을 잴지 먼저 정해야 해요.", "진단 전후의 자신감을 물었다면 비교할 수 있었을 거예요."],
 ];
 
 const Head = ({ en, ko }: { en: string; ko?: string }) => <header className="sd-head"><h2 lang="en">{en}</h2>{ko && <p>{ko}</p>}</header>;
@@ -184,9 +183,7 @@ export default function WauCase() {
         <div>
           <h1><span lang="en">{WAU_NAME}</span> : <span className="dt-ko">웨어아유</span></h1>
           <p className="wd-lead">오늘 입은 옷, 이 자리에 어울릴까요?</p>
-          <p>웨어아유는 오늘의 코디가 ‘나’와 약속 자리에 모두 잘 어울리는지 확인할 수 있는 AI 코디 진단 앱이에요.</p>
-          <p>나의 코디 사진을 올리고 약속 유형을 선택하면, 코디닥터 어니가 날씨, 약속 상황, 나의 피부톤과 체형을 기준으로 올린 코디를 진단하고 잘 맞는지 아닌지를 이유와 함께 알려줘요. AI 진단뿐만 아니라, 어떤 자리에 가는지 알려 주고 사람들에게도 내 코디를 물어볼 수 있어요!</p>
-          <p>AI의 분석과 사람들의 의견을 바탕으로, 오늘의 옷차림에 확신을 더해보세요.</p>
+          <p>코디 사진과 약속을 알려 주면, 잘 어울리는지와 그 이유를 말해 주는 AI 코디 진단 앱이에요. 확신이 서지 않으면 사람들에게도 물어볼 수 있어요.</p>
         </div>
         <Image quality={90} src={`${IMG}/phone-home.webp`} alt="웨어아유 홈 화면" width={1248} height={2610} sizes="(max-width: 760px) 76vw, 420px" />
         <dl className="dt-facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
@@ -197,24 +194,24 @@ export default function WauCase() {
       </section>
 
       <section className="sd-sec">
-        <Head en="Problem" ko="2026년 4월, 팀이 81명에게 설문하고 그중 9명을 인터뷰했어요. 기준이 없는 자리일수록 고민이 커졌고, 여러 번 갈아입거나 주변의 확인을 받고서야 결정했어요." />
+        <Head en="Problem" ko="팀이 81명에게 설문하고 9명을 인터뷰했어요. 정해진 옷차림이 없는 자리일수록 결정이 늦어졌어요." />
         <dl className="sd-big">{survey.map(([n, u, t]) => <div key={t}><dt>{t}</dt><dd>{n}<small>{u}</small></dd></div>)}</dl>
       </section>
 
       <section className="sd-sec">
-        <Head en="Brand Concept" ko="어떻게 입어야 할지 모르는 사람을 진단하고 처방하는 코디 병원. 이름부터 색까지 이 컨셉 하나로 이었어요." />
+        <Head en="Brand Concept" ko="어떻게 입을지 고민하는 사람을 진단하고 처방하는 ‘코디 병원’이에요." />
         <ol className="sd-rows">{brand.map(([en, ko, t], i) => <li key={en}><i>0{i + 1}</i><b lang="en">{en}</b><div><strong>{ko}</strong><p>{t}</p></div></li>)}</ol>
       </section>
 
       <section className="sd-sec">
-        <Head en="Logo" ko="‘옷’ 글자를 사람 모양으로 바꿔, 옷을 입고 약속 장소로 나가는 모습을 그렸어요. 비주얼 컨셉 리드로서 심볼을 직접 만들었어요." />
+        <Head en="Logo" ko="‘옷’ 글자를 약속 장소로 나가는 사람 모양으로 바꿨어요. 심볼은 제가 직접 만들었어요." />
         <div className="wl-panels">{logo.map((l) => <figure key={l.k}><div className={l.c}>{l.el}</div><figcaption><b>{l.k}</b><p>{l.t}</p></figcaption></figure>)}</div>
         <div className="wl-wide"><svg viewBox={WORD.box} role="img" aria-label="웨어아유 한글 로고"><path d={WORD.d} /></svg></div>
         <p className="wl-cap">한글 로고의 ‘어’와 ‘아’도 뛰어가는 모습처럼 기울였어요.</p>
       </section>
 
       <section className="sd-sec">
-        <Head en="Design System" ko="다섯 명이 만드는 화면이 서로 달라지지 않도록, 화면을 그리기 전에 글자와 색, 컴포넌트 규칙부터 정했어요." />
+        <Head en="Design System" ko="다섯 명이 그려도 화면이 달라지지 않도록 규칙부터 정했어요." />
         <h3 lang="en">Typeface</h3>
         <div className="sd-type">
           <p className="sd-aa" aria-hidden="true">가나다</p>
@@ -228,18 +225,18 @@ export default function WauCase() {
       </section>
 
       <section className="sd-sec">
-        <Head en="Usability Test" ko="와이어프레임으로 만든 프로토타입을 2 · 30대 5명이 직접 써 봤어요. 진단은 모두 해냈지만, 사람에게 묻는 길에서 막혔어요." />
+        <Head en="Usability Test" ko="5명 모두 진단을 마쳤지만, 2명은 코디상담 글을 올리지 못했어요." />
         <dl className="sd-big">{ut.map(([n, u, t]) => <div key={t}><dt>{t}</dt><dd>{n}<small>{u}</small></dd></div>)}</dl>
       </section>
 
-      <section className="sd-sec sd-last"><Head en="Design Decisions" ko="홈의 순서부터 진단을 전하는 말투까지, 무엇을 고민해서 왜 그렇게 정했는지 여섯 가지로 정리했어요." /></section>
+      <section className="sd-sec sd-last"><Head en="Design Decisions" /></section>
       <section className="dt-dec">
         <div className="dt-text">
           <div className="sd-dec"><i>01</i><h2>{"처음 온 사람은 진단부터,\n다시 온 사람은 내 상담부터"}</h2></div>
           <dl>
-            <div><dt>고민</dt><dd>1차 테스트에서 홈이 광고 같다는 의견이 나왔어요. 처음 온 사람과 다시 온 사람이 먼저 봐야 할 것도 달랐어요.</dd></div>
+            <div><dt>고민</dt><dd>처음 온 사람과 다시 온 사람이 먼저 봐야 할 것이 달랐어요.</dd></div>
             <div className="is-key"><dt>결정</dt><dd>핵심인 진단을 가장 크게, 그다음에 내 상담을 두기</dd></div>
-            <div><dt>이유</dt><dd>홈에 들어오자마자 무엇을 하는 앱인지 보이고, 상담을 올린 사람은 결과를 보러 바로 돌아올 수 있어요.</dd></div>
+            <div><dt>이유</dt><dd>무엇을 하는 앱인지 바로 보이고, 내 상담 결과도 금방 찾을 수 있어요.</dd></div>
           </dl>
         </div>
         <div className="wl-trust wc-home">
@@ -261,10 +258,8 @@ export default function WauCase() {
         </section>
       ))}
 
-      <section className="sd-sec"><p className="sd-note">2차 테스트를 하지 못해, 진단을 전보다 더 믿게 됐는지는 아직 확인하지 못했어요.</p></section>
-
       <section className="sd-scene wd-blue">
-        <Head en="Final Screens" ko="나를 한 번 알려 주면, 그다음부터는 약속만 알려 주고 바로 진단받을 수 있어요. 확신이 서지 않으면 사람에게 물어요." />
+        <Head en="Final Screens" ko="체형을 한 번 알려 주면, 다음부터는 사진과 약속만으로 진단받아요." />
         <div className="sd-screens wc-screens">{screens.map((s) => <Phone key={s.k} s={s} sizes="(max-width: 760px) 45vw, 220px" />)}</div>
       </section>
 
