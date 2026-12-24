@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { SKU_NAME, WAU_NAME, BANDO_NAME } from "../components/cases";
+import SoonPopup from "../components/SoonPopup";
 
 /*
   12/22 Work 목록 (A안 3칸 그리드, 레퍼런스 okgocorp.com/works)
@@ -26,7 +27,13 @@ const ITEMS: Item[] = [
     one: "반월당역 반도유보라 아파트 분양 홈페이지 (디지털스튜디오일오삼)", poster: "/img/bando/ubora-tall.webp" },
 ];
 
-function Card({ it }: { it: Item }) {
+/* 상세 페이지가 아직 없는 프로젝트(UBORA): 누르거나 Enter · Space로 준비 중 팝업을 띄움 (12/24) */
+const soonProps = (it: Item, onSoon: () => void) => ({
+  role: "button", tabIndex: 0, "aria-haspopup": "dialog" as const, "aria-label": `${it.ko} 프로젝트 보기`, style: { cursor: "pointer" }, onClick: onSoon,
+  onKeyDown: (e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSoon(); } },
+});
+
+function Card({ it, onSoon }: { it: Item; onSoon: () => void }) {
   const v = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const el = v.current;
@@ -56,11 +63,13 @@ function Card({ it }: { it: Item }) {
   );
   return it.href
     ? <Link href={it.href} className="wk-card" onMouseEnter={on} onMouseLeave={off} onFocus={on} onBlur={off} aria-label={`${it.ko} 케이스 보기`}>{body}</Link>
-    : <div className="wk-card" onMouseEnter={on} onMouseLeave={off}>{body}</div>;
+    : <div className="wk-card" onMouseEnter={on} onMouseLeave={off} {...soonProps(it, onSoon)}>{body}</div>;
 }
 
 export default function WorkIndex() {
   const [view, setView] = useState<"grid" | "list">("grid");
+  const pop = useRef<HTMLDialogElement>(null);
+  const onSoon = () => pop.current?.showModal();
   return (
     <section className="wk wrap" aria-labelledby="wk-title">
       <header className="wk-head">
@@ -74,7 +83,7 @@ export default function WorkIndex() {
 
       {view === "grid" ? (
         <div className="wk-grid">
-          {ITEMS.map((it) => <Card key={it.id} it={it} />)}
+          {ITEMS.map((it) => <Card key={it.id} it={it} onSoon={onSoon} />)}
         </div>
       ) : (
         <div className="wk-list" aria-label="프로젝트 목록">
@@ -93,16 +102,17 @@ export default function WorkIndex() {
                 <span className="wk-peek" aria-hidden="true">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={it.poster.replace("_tall.jpg", "_wide.jpg").replace("ubora-tall", "ubora-wide")} alt="" loading="lazy" />
-                  <span className="wk-peek-cap">{it.one}{it.href && <b>View Project →</b>}</span>
+                  <span className="wk-peek-cap">{it.one}<b>View Project →</b></span>
                 </span>
               </>
             );
             return it.href
               ? <Link key={it.id} href={it.href} className="wk-row">{row}</Link>
-              : <div key={it.id} className="wk-row">{row}</div>;
+              : <div key={it.id} className="wk-row" {...soonProps(it, onSoon)}>{row}</div>;
           })}
         </div>
       )}
+      <SoonPopup name={BANDO_NAME} ref={pop} />
     </section>
   );
 }
